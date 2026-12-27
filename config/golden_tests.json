@@ -1,0 +1,60 @@
+{
+  "domain_tests": [
+    {"target": "apd-pcdnwxlogin.teg.tencent-cloud.net", "expected_bundle": "DirectFix", "expected_policy": "direct", "note": "WeChat login must stay direct"},
+    {"target": "dns.weixin.qq.com", "expected_bundle": "DirectFix", "expected_policy": "direct", "note": "WeChat DNS unbreak"},
+    {"target": "upos-sz-mirrorcos.bilivideo.com", "expected_bundle": "DirectFix", "expected_policy": "direct", "note": "Bilibili video CDN unbreak"},
+    {"target": "ad.12306.cn", "expected_bundle": "DirectFix", "expected_policy": "direct", "note": "12306 direct override"},
+    {"target": "msg.umeng.com", "expected_bundle": "DirectFix", "expected_policy": "direct", "note": "Umeng push channel stays direct"},
+    {"target": "dsx.ac", "expected_bundle": "DirectFix", "expected_policy": "direct", "note": "DaShiXiong direct override"},
+
+    {"target": "api.openai.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "OpenAI core"},
+    {"target": "chatgpt.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "ChatGPT core"},
+    {"target": "robinfrontend-pa.googleapis.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "Gemini iOS backend"},
+    {"target": "muse.ai", "expected_bundle": "AI", "expected_policy": "AI", "note": "Meta Muse core"},
+    {"target": "auth.meta.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "Meta Muse auth"},
+    {"target": "copilot.microsoft.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "Copilot must override Microsoft direct"},
+    {"target": "statsigapi.net", "expected_bundle": "AI", "expected_policy": "AI", "note": "Statsig must not be blocked by Reject"},
+    {"target": "featuregates.org", "expected_bundle": "AI", "expected_policy": "AI", "note": "Featuregates must not be blocked by Reject"},
+    {"target": "cdn.usefathom.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "Claude dependency must not be blocked"},
+    {"target": "claude.ai", "expected_bundle": "AI", "expected_policy": "AI", "note": "Claude core"},
+
+    {"target": "btrace.qq.com", "expected_bundle": "Reject", "expected_policy": "reject", "note": "Tencent telemetry must stay rejected"},
+    {"target": "alog.umeng.com", "expected_bundle": "Reject", "expected_policy": "reject", "note": "Umeng ad/log tracker stays rejected while msg.umeng.com is direct"},
+    {"target": "soup.v.qq.com", "expected_bundle": "Reject", "expected_policy": "reject", "note": "Tencent ad must stay rejected"},
+    {"target": "a.up-hl.3g.qq.com", "expected_bundle": "Reject", "expected_policy": "reject", "note": "Tencent 3g tracker rejected"},
+    {"target": "ads.youtube.com", "expected_bundle": "Reject", "expected_policy": "reject", "note": "YouTube ads must be rejected before Google bundle"},
+    {"target": "googleadservices.com", "expected_bundle": "Reject", "expected_policy": "reject", "note": "Google ad services rejected"},
+
+    {"target": "blog.google", "expected_bundle": "Google", "expected_policy": "Google", "note": "Google blog must route to Google, not Direct"},
+    {"target": "mtalk.google.com", "expected_bundle": "Google", "expected_policy": "Google", "note": "FCM push must not be rejected"},
+    {"target": "dl.google.com", "expected_bundle": "Google", "expected_policy": "Google", "note": "Google download must not be rejected"},
+    {"target": "www.youtube.com", "expected_bundle": "Google", "expected_policy": "Google", "note": "YouTube core"},
+    {"target": "www.google.com", "expected_bundle": "Google", "expected_policy": "Google", "note": "Google search"},
+
+    {"target": "apps.apple.com", "expected_bundle": "Apple", "expected_policy": "Apple", "note": "App Store"},
+    {"target": "www.icloud.com", "expected_bundle": "Apple", "expected_policy": "Apple", "note": "iCloud"},
+
+    {"target": "www.netflix.com", "expected_bundle": "Streaming", "expected_policy": "Streaming", "note": "Netflix streaming"},
+    {"target": "www.disneyplus.com", "expected_bundle": "Streaming", "expected_policy": "Streaming", "note": "Disney+ streaming"},
+    {"target": "api.tiktokv.com", "expected_bundle": "Streaming", "expected_policy": "Streaming", "note": "TikTok streaming"},
+    {"target": "open.spotify.com", "expected_bundle": "Streaming", "expected_policy": "Streaming", "note": "Spotify streaming"},
+
+    {"target": "github.com", "expected_bundle": "Proxy", "expected_policy": "PROXY", "note": "GitHub proxy"},
+    {"target": "1drv.ms", "expected_bundle": "Proxy", "expected_policy": "PROXY", "note": "OneDrive shortlink stays proxy"},
+    {"target": "onedrive.live.com", "expected_bundle": "Proxy", "expected_policy": "PROXY", "note": "OneDrive stays proxy"},
+    {"target": "web.telegram.org", "expected_bundle": "Proxy", "expected_policy": "PROXY", "note": "Telegram web proxy"},
+    {"target": "ddgksf2013.top", "expected_bundle": "Proxy", "expected_policy": "PROXY", "note": "Personal proxy override"},
+
+    {"target": "www.taobao.com", "expected_bundle": "ChinaDomain", "expected_policy": "direct", "note": "CN domain direct without DNS/GeoIP fallthrough"},
+    {"target": "wx.qq.com", "expected_bundle": "ChinaDomain", "expected_policy": "direct", "note": "WeChat web CN domain direct"},
+    {"target": "www.microsoft.com", "expected_bundle": "ChinaDomain", "expected_policy": "direct", "note": "Microsoft regular direct"},
+    {"target": "update.microsoft.com", "expected_bundle": "ChinaDomain", "expected_policy": "direct", "note": "Windows Update direct"},
+    {"target": "www.douyin.com", "expected_bundle": "ChinaDomain", "expected_policy": "direct", "note": "Douyin CN domain direct"}
+  ],
+  "ip_tests": [
+    {"target": "111.20.26.186", "expected_bundle": "RejectIP", "expected_policy": "reject", "note": "AWAvenue CN ad IP must be rejected before ChinaIP"},
+    {"target": "24.199.123.28", "expected_bundle": "AIIP", "expected_policy": "AI", "note": "OpenAI IP"},
+    {"target": "91.108.56.130", "expected_bundle": "TelegramIP", "expected_policy": "PROXY", "note": "Telegram CIDR"},
+    {"target": "223.5.5.5", "expected_bundle": "ChinaIP", "expected_policy": "direct", "note": "AliDNS CN CIDR"}
+  ]
+}

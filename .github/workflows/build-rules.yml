@@ -1,0 +1,110 @@
+name: Build and Publish Quantumult X Native Rules
+
+on:
+  schedule:
+    # Daily at 20:30 UTC (04:30 CST / UTC+8)
+    - cron: '30 20 * * *'
+  push:
+    branches: [ main ]
+    paths:
+      - 'config/**'
+      - 'scripts/**'
+      - '.github/workflows/build-rules.yml'
+  workflow_dispatch:
+    inputs:
+      force_release:
+        description: 'Bypass delta ratio circuit breaker (use only after intentional source changes)'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-qx-rules
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compile, Verify & Publish QX Rules
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main (compiler source)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src
+
+      - name: Checkout previous release branch (if exists)
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: release
+          path: prev_release
+          fetch-depth: 1
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compile, Deduplicate, Resolve Conflicts & Run Golden Tests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ inputs.force_release }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          PREV_ARG=""
+          if [ -f prev_release/manifest.json ]; then
+            PREV_ARG="--prev-dir prev_release"
+          fi
+          python3 src/scripts/compile.py $PREV_ARG --out-dir out_release --summary-md summary.md $FORCE_FLAG
+
+      - name: Append Summary to Workflow UI
+        if: always() && hashFiles('summary.md') != ''
+        run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish updated bundles to release branch
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          m = json.loads(pathlib.Path("out_release/manifest.json").read_text(encoding="utf-8"))
+          changed = m.get("changed_files", [])
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"has_changes={'true' if changed else 'false'}\n")
+              fh.write(f"changed_list={', '.join(changed)}\n")
+          PY
+        id: check
+
+      - name: Commit and push to release branch
+        if: steps.check.outputs.has_changes == 'true'
+        run: |
+          cp src/LICENSE out_release/LICENSE
+          cp src/UPSTREAM_LICENSES.md out_release/UPSTREAM_LICENSES.md
+          mkdir -p publish_work
+          cd publish_work
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin release >/dev/null 2>&1; then
+            git fetch --depth=1 origin release
+            git checkout -B release FETCH_HEAD
+          else
+            git checkout --orphan release
+          fi
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r ../out_release/* .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No effective changes to publish."
+            exit 0
+          fi
+          git commit -m "chore(release): update rules [${{ steps.check.outputs.changed_list }}]"
+          git push origin release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,795 @@
+#!/usr/bin/env python3
+"""
+Quantumult X Native Filter Compiler (Zero External Dependencies)
+
+Features:
+  1. Fetches active open-source rule sources + personal override lists.
+  2. Normalizes all entries into strict Quantumult X native syntax (opt-parser=false):
+     host, host-suffix, host-keyword, ip-cidr, ip6-cidr, ip-asn, geoip.
+  3. Strictly separates pure-domain bundles (top) from IP/ASN/GeoIP bundles (bottom)
+     so domain traffic never triggers premature local DNS lookups.
+  4. Performs safe exact deduplication and deterministic priority-based conflict
+     resolution WITHOUT unsafe blind parent/child suffix pruning.
+  5. Runs sequential-match golden tests (simulating QX match-optimization OFF),
+     volume/ratio circuit breakers, upstream archive health checks, and smart
+     timestamps (preserving previous # Updated header when bundle body is unchanged).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import ipaddress
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES_PATH = ROOT / "config" / "sources.json"
+GOLDEN_PATH = ROOT / "config" / "golden_tests.json"
+
+DOMAIN_TYPES = ("host", "host-suffix", "host-keyword")
+IP_TYPES = ("ip-cidr", "ip6-cidr", "ip-asn", "geoip")
+
+DOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$")
+UPDATED_RE = re.compile(r"^#\s*Updated:\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+[+-]\d{2}:\d{2}$")
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def now_cst_timestamp() -> str:
+    tz = datetime.timezone(datetime.timedelta(hours=8))
+    return datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S +08:00")
+
+
+def fetch_text(url: str, cache: dict[str, str], timeout: int = 45) -> str:
+    if url in cache:
+        return cache[url]
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "QX-Rules-Compiler/1.0 (+https://github.com/id002/QuantumultX-Rules)",
+            "Accept": "text/plain, */*",
+        },
+    )
+    last_err: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if getattr(resp, "status", 200) != 200:
+                    raise RuntimeError(f"HTTP {resp.status} for {url}")
+                data = resp.read().decode("utf-8", errors="replace")
+                if not data.strip():
+                    raise RuntimeError(f"Empty response body for {url}")
+                cache[url] = data
+                return data
+        except Exception as exc:
+            last_err = exc
+            if attempt == 3:
+                raise RuntimeError(f"Failed to fetch {url} after 3 attempts: {last_err}") from exc
+    raise RuntimeError(f"Unreachable fetch error for {url}")
+
+
+def clean_inline_comment(line: str) -> str:
+    for marker in (" //", "\t//", " #", "\t#"):
+        idx = line.find(marker)
+        if idx >= 0:
+            line = line[:idx]
+    return line.strip()
+
+
+def is_valid_domain(dom: str) -> bool:
+    if not dom or len(dom) > 253:
+        return False
+    return bool(DOMAIN_RE.match(dom))
+
+
+def parse_cidr(raw: str) -> tuple[str, str] | None:
+    try:
+        net = ipaddress.ip_network(raw.strip(), strict=False)
+    except ValueError:
+        return None
+    rtype = "ip-cidr" if net.version == 4 else "ip6-cidr"
+    return rtype, str(net)
+
+
+def parse_source_entries(
+    src: dict[str, Any],
+    cfg: dict[str, Any],
+    cache: dict[str, str],
+    want_kind: str,
+) -> tuple[list[tuple[str, str]], dict[str, int]]:
+    """Return normalized (rtype, value) entries matching want_kind ('domain' or 'ip')."""
+    entries: list[tuple[str, str]] = []
+    stats = {"parsed": 0, "skipped_other_kind": 0, "skipped_invalid": 0, "skipped_policy": 0}
+
+    if "builtin" in src:
+        for rtype, val in cfg[src["builtin"]]:
+            rt = rtype.strip().lower()
+            v = val.strip().lower()
+            if want_kind == "domain" and rt in DOMAIN_TYPES:
+                entries.append((rt, v))
+                stats["parsed"] += 1
+        return entries, stats
+
+    raw_text = fetch_text(src["url"], cache)
+    fmt = src["format"]
+    only_policies = {p.lower() for p in src.get("only_policies", [])}
+
+    for raw_line in raw_text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("#", ";", "//")):
+            continue
+        line = clean_inline_comment(line)
+        if not line:
+            continue
+
+        rt = ""
+        val = ""
+
+        if fmt == "meta":
+            if line.startswith("+."):
+                rt, val = "host-suffix", line[2:].strip().lower().rstrip(".")
+            elif "*" in line or "/" in line:
+                stats["skipped_invalid"] += 1
+                continue
+            else:
+                rt, val = "host", line.strip().lower().rstrip(".")
+
+        elif fmt == "meta-ip":
+            parsed = parse_cidr(line)
+            if not parsed:
+                stats["skipped_invalid"] += 1
+                continue
+            rt, val = parsed
+
+        elif fmt == "asn":
+            parts = [p.strip() for p in line.split(",")]
+            if len(parts) < 2 or parts[0].upper() != "IP-ASN":
+                stats["skipped_invalid"] += 1
+                continue
+            asn_num = parts[1]
+            if not asn_num.isdigit():
+                stats["skipped_invalid"] += 1
+                continue
+            rt, val = "ip-asn", asn_num
+
+        elif fmt in ("qx", "surge"):
+            parts = [p.strip() for p in line.split(",")]
+            if len(parts) < 2:
+                stats["skipped_invalid"] += 1
+                continue
+            raw_type = parts[0].upper()
+            raw_val = parts[1].strip()
+            raw_pol = parts[2].strip().lower() if len(parts) >= 3 else ""
+
+            if only_policies and raw_pol not in only_policies:
+                stats["skipped_policy"] += 1
+                continue
+
+            type_map = {
+                "HOST": "host",
+                "DOMAIN": "host",
+                "HOST-SUFFIX": "host-suffix",
+                "DOMAIN-SUFFIX": "host-suffix",
+                "HOST-KEYWORD": "host-keyword",
+                "DOMAIN-KEYWORD": "host-keyword",
+                "IP-CIDR": "ip-cidr",
+                "IP-CIDR6": "ip6-cidr",
+                "IP6-CIDR": "ip6-cidr",
+                "IP-ASN": "ip-asn",
+                "GEOIP": "geoip",
+            }
+            if raw_type not in type_map:
+                stats["skipped_invalid"] += 1
+                continue
+            rt = type_map[raw_type]
+            if rt in ("ip-cidr", "ip6-cidr"):
+                parsed = parse_cidr(raw_val)
+                if not parsed:
+                    stats["skipped_invalid"] += 1
+                    continue
+                rt, val = parsed
+            elif rt == "ip-asn":
+                if not raw_val.isdigit():
+                    stats["skipped_invalid"] += 1
+                    continue
+                val = raw_val
+            elif rt == "geoip":
+                val = raw_val.lower()
+            elif rt == "host-keyword":
+                val = raw_val.lower()
+            else:
+                val = raw_val.lower().rstrip(".")
+        else:
+            raise ValueError(f"Unsupported format: {fmt}")
+
+        # Validate & route by kind
+        if rt in DOMAIN_TYPES:
+            if rt in ("host", "host-suffix") and not is_valid_domain(val):
+                stats["skipped_invalid"] += 1
+                continue
+            if want_kind != "domain":
+                stats["skipped_other_kind"] += 1
+                continue
+        elif rt in IP_TYPES:
+            if want_kind != "ip":
+                stats["skipped_other_kind"] += 1
+                continue
+        else:
+            stats["skipped_invalid"] += 1
+            continue
+
+        entries.append((rt, val))
+        stats["parsed"] += 1
+
+    return entries, stats
+
+
+def domain_covered_by_suffixes(domain: str, suffixes: set[str]) -> str | None:
+    """Return matching suffix if domain equals or is a subdomain of any suffix in suffixes."""
+    parts = domain.split(".")
+    for i in range(len(parts) - 1):
+        cand = ".".join(parts[i:])
+        if cand in suffixes:
+            return cand
+    return None
+
+
+def compile_bundles(
+    cfg: dict[str, Any],
+    cache: dict[str, str],
+) -> tuple[dict[str, list[tuple[str, str]]], dict[str, str], list[str], dict[str, Any]]:
+    """Compile all domain and IP bundles with deterministic priority conflict resolution."""
+    compiled: dict[str, list[tuple[str, str]]] = {}
+    bundle_policy: dict[str, str] = {}
+    conflict_log: list[str] = []
+    source_stats: dict[str, Any] = {}
+
+    # Track already-claimed rules by higher-priority bundles
+    claimed_exact: dict[tuple[str, str], str] = {}
+    # High-priority protection sets (DirectFix + AI) that Reject must never shadow/duplicate
+    protected_exact_hosts: set[str] = set()
+    protected_suffixes: set[str] = set()
+    never_block_domains = {d.strip().lower() for d in cfg.get("reject_never_block_domains", [])}
+
+    # Pre-collect curated Google unbreak hosts/suffixes so Reject never blocks them
+    for rt, val in cfg.get("curated_google_unbreak", []):
+        v = val.strip().lower()
+        never_block_domains.add(v)
+
+    # 1. Domain bundles in strict sequential priority order
+    for b in cfg["domain_bundles"]:
+        name = b["name"]
+        policy = b["policy"]
+        bundle_policy[name] = policy
+        raw_entries: list[tuple[str, str]] = []
+        source_stats[name] = {}
+
+        # Optional deferred-to-later domain set (e.g. Microsoft regular domains deferred from geolocation-!cn to ChinaDomain)
+        deferred_keys: set[tuple[str, str]] = set()
+        for dsrc in b.get("defer_source_to_later", []):
+            d_ents, _ = parse_source_entries(dsrc, cfg, cache, want_kind="domain")
+            deferred_keys.update(d_ents)
+
+        for src in b["sources"]:
+            ents, st = parse_source_entries(src, cfg, cache, want_kind="domain")
+            if src.get("apply_defer") and deferred_keys:
+                before_n = len(ents)
+                ents = [e for e in ents if e not in deferred_keys]
+                st["deferred_to_later"] = before_n - len(ents)
+            source_stats[name][src["id"]] = st
+            raw_entries.extend(ents)
+
+        seen_in_bundle: set[tuple[str, str]] = set()
+        kept: list[tuple[str, str]] = []
+        removed_same_dup = 0
+        removed_higher_exact = 0
+        removed_protected = 0
+
+        for rt, val in raw_entries:
+            key = (rt, val)
+            if key in seen_in_bundle:
+                removed_same_dup += 1
+                continue
+            seen_in_bundle.add(key)
+
+            # Drop exact duplicates already owned by a higher-priority bundle
+            if key in claimed_exact:
+                removed_higher_exact += 1
+                if len(conflict_log) < 500 or name in ("DirectFix", "AI", "Reject", "Google"):
+                    conflict_log.append(
+                        f"[DROP-EXACT] {name}({policy}) dropped {rt},{val} -> already owned by {claimed_exact[key]}"
+                    )
+                continue
+
+            # Extra safety for Reject bundle
+            if name == "Reject":
+                # 1. Never keep a host/host-suffix that matches protected core domains
+                if rt in ("host", "host-suffix"):
+                    if val in never_block_domains:
+                        removed_protected += 1
+                        conflict_log.append(
+                            f"[DROP-PROTECTED] Reject dropped {rt},{val} -> in reject_never_block_domains"
+                        )
+                        continue
+                    # Do not allow a broad parent suffix in Reject to shadow protected domains
+                    # that belong to LOWER-priority bundles (Google/Apple/Streaming/Proxy/ChinaDomain).
+                    # Note: exact hosts already in higher-priority DirectFix/AI (e.g. msg.umeng.com)
+                    # already match BEFORE Reject, so keeping parent suffix umeng.com in Reject is safe & desired!
+                    if rt == "host-suffix":
+                        shadowed = [
+                            pd for pd in never_block_domains
+                            if pd == val or pd.endswith("." + val)
+                        ]
+                        if shadowed:
+                            removed_protected += 1
+                            conflict_log.append(
+                                f"[DROP-SHADOW] Reject dropped host-suffix,{val} -> would shadow lower-bundle protected {shadowed[0]}"
+                            )
+                            continue
+                    # Drop exact matches or subdomains already fully covered by higher-priority DirectFix/AI
+                    if val in protected_exact_hosts or domain_covered_by_suffixes(val, protected_suffixes):
+                        removed_protected += 1
+                        continue
+
+            kept.append(key)
+            claimed_exact[key] = f"{name}({policy})"
+            if name in ("DirectFix", "AI"):
+                if rt == "host":
+                    protected_exact_hosts.add(val)
+                elif rt == "host-suffix":
+                    protected_suffixes.add(val)
+
+        # Deterministic sorting: host first, then host-suffix, then host-keyword (all lexicographic)
+        type_rank = {"host": 0, "host-suffix": 1, "host-keyword": 2}
+        kept.sort(key=lambda item: (type_rank.get(item[0], 9), item[1]))
+        compiled[name] = kept
+        source_stats[name]["_summary"] = {
+            "final_count": len(kept),
+            "removed_same_dup": removed_same_dup,
+            "removed_higher_exact": removed_higher_exact,
+            "removed_protected": removed_protected,
+        }
+
+    # 2. IP/ASN/GeoIP bundles in strict sequential priority order (all AFTER domain bundles)
+    claimed_ip: dict[tuple[str, str], str] = {}
+    for b in cfg["ip_bundles"]:
+        name = b["name"]
+        policy = b["policy"]
+        bundle_policy[name] = policy
+        raw_entries = []
+        source_stats[name] = {}
+
+        for src in b["sources"]:
+            ents, st = parse_source_entries(src, cfg, cache, want_kind="ip")
+            source_stats[name][src["id"]] = st
+            raw_entries.extend(ents)
+
+        seen_in_bundle = set()
+        kept = []
+        removed_same_dup = 0
+        removed_higher_exact = 0
+
+        for rt, val in raw_entries:
+            key = (rt, val)
+            if key in seen_in_bundle:
+                removed_same_dup += 1
+                continue
+            seen_in_bundle.add(key)
+
+            if key in claimed_ip:
+                removed_higher_exact += 1
+                conflict_log.append(
+                    f"[DROP-IP-EXACT] {name}({policy}) dropped {rt},{val} -> already owned by {claimed_ip[key]}"
+                )
+                continue
+
+            kept.append(key)
+            claimed_ip[key] = f"{name}({policy})"
+
+        # Deterministic sort: ip-cidr -> ip6-cidr -> ip-asn -> geoip
+        ip_rank = {"ip-cidr": 0, "ip6-cidr": 1, "ip-asn": 2, "geoip": 3}
+        kept.sort(key=lambda item: (ip_rank.get(item[0], 9), item[1]))
+
+        if b.get("append_geoip_cn"):
+            kept.append(("geoip", "cn"))
+
+        compiled[name] = kept
+        source_stats[name]["_summary"] = {
+            "final_count": len(kept),
+            "removed_same_dup": removed_same_dup,
+            "removed_higher_exact": removed_higher_exact,
+        }
+
+    return compiled, bundle_policy, conflict_log, source_stats
+
+
+def match_domain_sequential(
+    domain: str,
+    domain_bundle_order: list[str],
+    compiled: dict[str, list[tuple[str, str]]],
+    bundle_policy: dict[str, str],
+) -> tuple[str | None, str | None, str | None]:
+    """Simulate Quantumult X strict top-to-bottom matching (match-optimization OFF)."""
+    d = domain.lower().rstrip(".")
+    parts = d.split(".")
+    cand_suffixes = {".".join(parts[i:]) for i in range(len(parts) - 1)}
+
+    for bname in domain_bundle_order:
+        hosts: set[str] = set()
+        suffixes: set[str] = set()
+        keywords: list[str] = []
+        for rt, val in compiled[bname]:
+            if rt == "host":
+                hosts.add(val)
+            elif rt == "host-suffix":
+                suffixes.add(val)
+            elif rt == "host-keyword":
+                keywords.append(val)
+        if d in hosts:
+            return bname, bundle_policy[bname], f"host,{d}"
+        for s in cand_suffixes:
+            if s in suffixes:
+                return bname, bundle_policy[bname], f"host-suffix,{s}"
+        for kw in keywords:
+            if kw in d:
+                return bname, bundle_policy[bname], f"host-keyword,{kw}"
+    return None, None, None
+
+
+def match_ip_sequential(
+    ip_str: str,
+    ip_bundle_order: list[str],
+    compiled: dict[str, list[tuple[str, str]]],
+    bundle_policy: dict[str, str],
+) -> tuple[str | None, str | None, str | None]:
+    addr = ipaddress.ip_address(ip_str)
+    for bname in ip_bundle_order:
+        for rt, val in compiled[bname]:
+            if (rt == "ip-cidr" and addr.version == 4) or (rt == "ip6-cidr" and addr.version == 6):
+                if addr in ipaddress.ip_network(val, strict=False):
+                    return bname, bundle_policy[bname], f"{rt},{val}"
+    return None, None, None
+
+
+def run_golden_tests(
+    cfg: dict[str, Any],
+    golden: dict[str, Any],
+    compiled: dict[str, list[tuple[str, str]]],
+    bundle_policy: dict[str, str],
+) -> list[str]:
+    failures: list[str] = []
+    domain_order = [b["name"] for b in cfg["domain_bundles"]]
+    ip_order = [b["name"] for b in cfg["ip_bundles"]]
+
+    # Pre-build fast index per domain bundle for speed
+    domain_index: dict[str, tuple[set[str], set[str], list[str]]] = {}
+    for bname in domain_order:
+        hs, ss, kws = set(), set(), []
+        for rt, val in compiled[bname]:
+            if rt == "host":
+                hs.add(val)
+            elif rt == "host-suffix":
+                ss.add(val)
+            elif rt == "host-keyword":
+                kws.append(val)
+        domain_index[bname] = (hs, ss, kws)
+
+    for case in golden.get("domain_tests", []):
+        target = case["target"].lower()
+        parts = target.split(".")
+        cand_suffixes = [".".join(parts[i:]) for i in range(len(parts) - 1)]
+        got_bundle = None
+        got_policy = None
+        got_rule = None
+        for bname in domain_order:
+            hs, ss, kws = domain_index[bname]
+            if target in hs:
+                got_bundle, got_policy, got_rule = bname, bundle_policy[bname], f"host,{target}"
+                break
+            hit_s = next((s for s in cand_suffixes if s in ss), None)
+            if hit_s:
+                got_bundle, got_policy, got_rule = bname, bundle_policy[bname], f"host-suffix,{hit_s}"
+                break
+            hit_k = next((k for k in kws if k in target), None)
+            if hit_k:
+                got_bundle, got_policy, got_rule = bname, bundle_policy[bname], f"host-keyword,{hit_k}"
+                break
+
+        if got_bundle != case["expected_bundle"] or got_policy != case["expected_policy"]:
+            failures.append(
+                f"DOMAIN FAIL [{target}] ({case.get('note', '')}): "
+                f"expected {case['expected_bundle']}({case['expected_policy']}), "
+                f"got {got_bundle}({got_policy}) via {got_rule}"
+            )
+
+    for case in golden.get("ip_tests", []):
+        target = case["target"]
+        got_bundle, got_policy, got_rule = match_ip_sequential(target, ip_order, compiled, bundle_policy)
+        if got_bundle != case["expected_bundle"] or got_policy != case["expected_policy"]:
+            failures.append(
+                f"IP FAIL [{target}] ({case.get('note', '')}): "
+                f"expected {case['expected_bundle']}({case['expected_policy']}), "
+                f"got {got_bundle}({got_policy}) via {got_rule}"
+            )
+
+    return failures
+
+
+def check_circuit_breakers(
+    cfg: dict[str, Any],
+    compiled: dict[str, list[tuple[str, str]]],
+    prev_manifest: dict[str, Any] | None,
+    force: bool,
+) -> list[str]:
+    errors: list[str] = []
+    all_bundles = cfg["domain_bundles"] + cfg["ip_bundles"]
+
+    # Purity assertion: domain bundles must have ZERO IP rules
+    for b in cfg["domain_bundles"]:
+        bad_ip = [r for r in compiled[b["name"]] if r[0] in IP_TYPES]
+        if bad_ip:
+            errors.append(f"PURITY FAIL: domain bundle {b['name']} contains IP rules: {bad_ip[:3]}")
+
+    # Minimum thresholds & delta ratio against previous release
+    prev_counts = (prev_manifest or {}).get("bundles", {})
+    for b in all_bundles:
+        name = b["name"]
+        cnt = len(compiled[name])
+        if cnt < b["min_rules"]:
+            errors.append(f"MIN_RULES FAIL: {name} has {cnt} rules (< min {b['min_rules']})")
+            continue
+        if not force and name in prev_counts:
+            old_cnt = prev_counts[name].get("count", 0)
+            if old_cnt >= 50:
+                drop_ratio = (old_cnt - cnt) / old_cnt
+                grow_ratio = (cnt - old_cnt) / old_cnt
+                if drop_ratio > 0.30:
+                    errors.append(
+                        f"DROP_BREAKER FAIL: {name} dropped {drop_ratio:.1%} ({old_cnt} -> {cnt}); pass --force to override"
+                    )
+                if grow_ratio > 2.00:
+                    errors.append(
+                        f"GROW_BREAKER FAIL: {name} grew {grow_ratio:.1%} ({old_cnt} -> {cnt}); pass --force to override"
+                    )
+
+    return errors
+
+
+def check_upstream_health(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    results: list[dict[str, Any]] = []
+    headers = {"User-Agent": "QX-Rules-Compiler/1.0", "Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    for item in cfg.get("upstream_repos", []):
+        repo = item["repo"]
+        url = f"https://api.github.com/repos/{repo}"
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                results.append(
+                    {
+                        "repo": repo,
+                        "license": item["license"],
+                        "archived": bool(data.get("archived")),
+                        "pushed_at": (data.get("pushed_at") or "")[:19],
+                        "status": "ARCHIVED_WARN" if data.get("archived") else "OK",
+                    }
+                )
+        except Exception as exc:
+            results.append(
+                {
+                    "repo": repo,
+                    "license": item["license"],
+                    "archived": None,
+                    "pushed_at": "unknown",
+                    "status": f"CHECK_SKIPPED ({type(exc).__name__})",
+                }
+            )
+    return results
+
+
+def read_prev_header_and_body(path: Path) -> tuple[str | None, str]:
+    if not path.exists():
+        return None, ""
+    txt = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+    first, _, rest = txt.partition("\n")
+    if UPDATED_RE.match(first.strip()):
+        return first.strip(), rest
+    return None, txt
+
+
+def write_outputs(
+    cfg: dict[str, Any],
+    compiled: dict[str, list[tuple[str, str]]],
+    bundle_policy: dict[str, str],
+    conflict_log: list[str],
+    source_stats: dict[str, Any],
+    health: list[dict[str, Any]],
+    prev_dir: Path | None,
+    out_dir: Path,
+    now_ts: str,
+) -> dict[str, Any]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    all_bundles = cfg["domain_bundles"] + cfg["ip_bundles"]
+    manifest_bundles: dict[str, Any] = {}
+    changed_files: list[str] = []
+
+    for b in all_bundles:
+        name = b["name"]
+        fname = b["file"]
+        policy = bundle_policy[name]
+        lines = [f"{rt}, {val}, {policy}" for rt, val in compiled[name]]
+        body = "\n".join(lines) + "\n"
+
+        if CJK_RE.search(body):
+            raise RuntimeError(f"Non-ASCII CJK characters detected in public output {fname}")
+
+        prev_header, prev_body = (None, "")
+        if prev_dir:
+            prev_header, prev_body = read_prev_header_and_body(prev_dir / fname)
+
+        if prev_header and prev_body == body:
+            header = prev_header
+            ts_status = "unchanged"
+        else:
+            header = f"# Updated: {now_ts}"
+            ts_status = "updated"
+            changed_files.append(fname)
+
+        full_bytes = (header + "\n" + body).encode("utf-8")
+        (out_dir / fname).write_bytes(full_bytes)
+        manifest_bundles[name] = {
+            "file": fname,
+            "policy": policy,
+            "count": len(lines),
+            "bytes": len(full_bytes),
+            "sha256": hashlib.sha256(body.encode("utf-8")).hexdigest()[:16],
+            "updated_header": header,
+            "status": ts_status,
+            "stats": source_stats[name]["_summary"],
+        }
+
+    manifest = {
+        "compiled_at": now_ts,
+        "changed_files": changed_files,
+        "bundles": manifest_bundles,
+        "upstream_health": health,
+    }
+    (out_dir / "manifest.json").write_bytes(
+        (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    )
+
+    report_lines = [
+        f"# Conflict & Build Audit Report ({now_ts})",
+        f"# Changed rule files: {', '.join(changed_files) if changed_files else 'none'}",
+        "",
+        "## Bundle Summary",
+    ]
+    for name, info in manifest_bundles.items():
+        st = info["stats"]
+        report_lines.append(
+            f"- {info['file']:18s} | {info['count']:7d} rules | {info['bytes']//1024:4d} KB | "
+            f"{info['status']:9s} | dup={st['removed_same_dup']} higher={st['removed_higher_exact']} "
+            f"protected={st.get('removed_protected', 0)}"
+        )
+    report_lines.append("")
+    report_lines.append("## Upstream Health")
+    for h in health:
+        report_lines.append(
+            f"- {h['repo']:34s} | {h['license']:10s} | pushed={h['pushed_at']} | {h['status']}"
+        )
+    report_lines.append("")
+    report_lines.append(f"## Sample Conflict Resolutions ({len(conflict_log)} logged)")
+    report_lines.extend(conflict_log[:300])
+    (out_dir / "conflict-report.txt").write_bytes(("\n".join(report_lines) + "\n").encode("utf-8"))
+
+    return manifest
+
+
+def write_markdown_summary(manifest: dict[str, Any], golden_count: int, path: Path | None) -> str:
+    lines = [
+        f"### Quantumult X Rules Cloud Build Summary (`{manifest['compiled_at']}`)",
+        "",
+        f"- **Golden Tests**: PASS ({golden_count} cases verified in strict sequential order)",
+        f"- **Changed Bundles**: `{', '.join(manifest['changed_files']) if manifest['changed_files'] else 'None (all unchanged)'}`",
+        "",
+        "| Bundle | Policy | Rules | Size | Status | Exact Dup | Conflict Dropped | Protected Dropped |",
+        "| --- | --- | ---: | ---: | --- | ---: | ---: | ---: |",
+    ]
+    total = 0
+    for info in manifest["bundles"].values():
+        st = info["stats"]
+        total += info["count"]
+        lines.append(
+            f"| `{info['file']}` | `{info['policy']}` | {info['count']:,} | {info['bytes']/1024:.1f} KB | "
+            f"{info['status']} | {st['removed_same_dup']:,} | {st['removed_higher_exact']:,} | {st.get('removed_protected', 0):,} |"
+        )
+    lines.append(f"| **Total** | — | **{total:,}** | — | — | — | — | — |")
+    lines.append("")
+    lines.append("#### Upstream Health")
+    lines.append("| Repository | License | Last Pushed (UTC) | Status |")
+    lines.append("| --- | --- | --- | --- |")
+    for h in manifest["upstream_health"]:
+        lines.append(f"| `{h['repo']}` | `{h['license']}` | `{h['pushed_at']}` | {h['status']} |")
+    md = "\n".join(lines) + "\n"
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(md.encode("utf-8"))
+    return md
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Compile native Quantumult X rule bundles")
+    parser.add_argument("--prev-dir", default="", help="Directory containing previous release files for delta checks")
+    parser.add_argument("--out-dir", default=str(ROOT / "dist"), help="Output directory for compiled lists")
+    parser.add_argument("--summary-md", default="", help="Optional path to write Markdown job summary")
+    parser.add_argument("--force", action="store_true", help="Override percentage delta circuit breakers")
+    parser.add_argument("--skip-health", action="store_true", help="Skip GitHub API upstream health check")
+    args = parser.parse_args()
+
+    cfg = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    golden = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
+    now_ts = now_cst_timestamp()
+
+    prev_dir = Path(args.prev_dir) if args.prev_dir else None
+    prev_manifest = None
+    if prev_dir and (prev_dir / "manifest.json").exists():
+        prev_manifest = json.loads((prev_dir / "manifest.json").read_text(encoding="utf-8"))
+
+    print(f"[1/5] Fetching and compiling sources at {now_ts} ...")
+    cache: dict[str, str] = {}
+    compiled, bundle_policy, conflict_log, source_stats = compile_bundles(cfg, cache)
+
+    print("[2/5] Running golden sequential-match assertions ...")
+    golden_failures = run_golden_tests(cfg, golden, compiled, bundle_policy)
+    golden_total = len(golden.get("domain_tests", [])) + len(golden.get("ip_tests", []))
+    if golden_failures:
+        print(f"GOLDEN TEST FAILED ({len(golden_failures)}/{golden_total}):", file=sys.stderr)
+        for f in golden_failures:
+            print(f"  - {f}", file=sys.stderr)
+        return 1
+    print(f"      PASS: all {golden_total} golden test cases verified.")
+
+    print("[3/5] Running purity and volume circuit breakers ...")
+    breaker_errors = check_circuit_breakers(cfg, compiled, prev_manifest, args.force)
+    if breaker_errors:
+        print("CIRCUIT BREAKER TRIGGERED:", file=sys.stderr)
+        for e in breaker_errors:
+            print(f"  - {e}", file=sys.stderr)
+        return 1
+    print("      PASS: purity, min_rules, and delta ratio checks passed.")
+
+    print("[4/5] Checking upstream repository health ...")
+    health = [] if args.skip_health else check_upstream_health(cfg)
+
+    print("[5/5] Writing native Quantumult X rule bundles ...")
+    manifest = write_outputs(
+        cfg=cfg,
+        compiled=compiled,
+        bundle_policy=bundle_policy,
+        conflict_log=conflict_log,
+        source_stats=source_stats,
+        health=health,
+        prev_dir=prev_dir,
+        out_dir=Path(args.out_dir),
+        now_ts=now_ts,
+    )
+
+    md_path = Path(args.summary_md) if args.summary_md else None
+    md = write_markdown_summary(manifest, golden_total, md_path)
+    print("\n" + md)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
