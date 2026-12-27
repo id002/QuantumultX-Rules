@@ -1,9 +1,9 @@
-# Conflict & Build Audit Report (2026-12-27 15:14:55 +08:00)
-# Changed rule files: clash/DirectFix.list, clash/AI.list, clash/Reject.list, clash/RejectKeyword.list, clash/Google.list, clash/Apple.list, clash/Streaming.list, clash/Proxy.list, clash/ChinaDomain.list, clash/RejectIP.list, clash/AIIP.list, clash/TelegramIP.list, clash/ChinaIP.list, clash/ChinaASN.list
+# Conflict & Build Audit Report (2026-12-27 15:33:45 +08:00)
+# Changed rule files: AI.list, clash/AI.list
 
 ## Bundle Summary
 - DirectFix.list     |      20 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
-- AI.list            |     291 rules |    9 KB | unchanged | dup=74 higher=0 protected=0
+- AI.list            |     293 rules |    9 KB | updated   | dup=74 higher=0 protected=0
 - Reject.list        |  106393 rules | 4163 KB | unchanged | dup=14 higher=8 protected=19
 - Google.list        |     891 rules |   30 KB | unchanged | dup=183 higher=73 protected=0
 - Apple.list         |    1662 rules |   61 KB | unchanged | dup=0 higher=5 protected=0
@@ -16,7 +16,7 @@
 - ChinaIP.list       |   10481 rules |  289 KB | unchanged | dup=0 higher=0 protected=0
 
 ## Upstream Health
-- id002/QuantumultX                  | Personal   | pushed=2026-12-26T18:12:47 | OK
+- id002/QuantumultX                  | Personal   | pushed=2026-12-27T07:33:25 | OK
 - MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-27T01:47:50 | OK
 - privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-25T23:06:02 | OK
 - TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-26T16:31:43 | OK

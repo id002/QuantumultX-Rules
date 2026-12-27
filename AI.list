@@ -1,4 +1,4 @@
-# Updated: 2026-12-27 13:50:08 +08:00
+# Updated: 2026-12-27 15:33:45 +08:00
 host, accountscenter.meta.com, AI
 host, ai.meta.com, AI
 host, aicode.clients.google.com, AI
@@ -21,8 +21,10 @@ host, appsgenaiserver-pa.clients.google.com, AI
 host, appsgenaiserver-pa.clients6.google.com, AI
 host, appsgenaiserver-pa.googleapis.com, AI
 host, auth.meta.com, AI
+host, autopush-cloudcode-pa.googleapis.com, AI
 host, browser-intake-datadoghq.com, AI
 host, cdn.usefathom.com, AI
+host, challenges.cloudflare.com, AI
 host, cloudaicompanion.googleapis.com, AI
 host, cloudcode-pa.googleapis.com, AI
 host, copilot-proxy.githubusercontent.com, AI

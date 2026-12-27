@@ -1,4 +1,4 @@
-# Updated: 2026-12-27 15:14:55 +08:00
+# Updated: 2026-12-27 15:33:45 +08:00
 accountscenter.meta.com
 ai.meta.com
 aicode.clients.google.com
@@ -21,8 +21,10 @@ appsgenaiserver-pa.clients.google.com
 appsgenaiserver-pa.clients6.google.com
 appsgenaiserver-pa.googleapis.com
 auth.meta.com
+autopush-cloudcode-pa.googleapis.com
 browser-intake-datadoghq.com
 cdn.usefathom.com
+challenges.cloudflare.com
 cloudaicompanion.googleapis.com
 cloudcode-pa.googleapis.com
 copilot-proxy.githubusercontent.com
