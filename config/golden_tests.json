@@ -17,6 +17,8 @@
     {"target": "featuregates.org", "expected_bundle": "AI", "expected_policy": "AI", "note": "Featuregates must not be blocked by Reject"},
     {"target": "cdn.usefathom.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "Claude dependency must not be blocked"},
     {"target": "claude.ai", "expected_bundle": "AI", "expected_policy": "AI", "note": "Claude core"},
+    {"target": "challenges.cloudflare.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "Cloudflare Turnstile must share AI exit to avoid IP-split captcha loops"},
+    {"target": "autopush-cloudcode-pa.googleapis.com", "expected_bundle": "AI", "expected_policy": "AI", "note": "Antigravity/CodeAssist autopush backend stays in AI even if Google group switches"},
 
     {"target": "btrace.qq.com", "expected_bundle": "Reject", "expected_policy": "reject", "note": "Tencent telemetry must stay rejected"},
     {"target": "alog.umeng.com", "expected_bundle": "Reject", "expected_policy": "reject", "note": "Umeng ad/log tracker stays rejected while msg.umeng.com is direct"},
