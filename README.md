@@ -28,6 +28,15 @@ Base Raw URL: `https://raw.githubusercontent.com/id002/QuantumultX-Rules/release
 | 11 | `TelegramIP.list` | `PROXY` | `604800` | `MetaCubeX/geoip/telegram` |
 | 12 | `ChinaIP.list` | `direct` | `604800` | `MetaCubeX/geoip/cn` + `VirgilClyne/ASN.China` + trailing `geoip, cn` |
 
+## Mihomo / Clash Verge Rev Native Rule-Providers (`release/clash/`)
+
+Compiled from the exact same deduplicated and golden-tested dataset, emitted in optimal Mihomo `format: text` structures (`behavior: domain` trie, `behavior: ipcidr` radix tree, and `behavior: classical` for keywords/ASN):
+
+- Domain (`behavior: domain`): `clash/DirectFix.list`, `clash/AI.list`, `clash/Reject.list`, `clash/Google.list`, `clash/Apple.list`, `clash/Streaming.list`, `clash/Proxy.list`, `clash/ChinaDomain.list`
+- Keyword (`behavior: classical`): `clash/RejectKeyword.list`
+- IP CIDR (`behavior: ipcidr`): `clash/RejectIP.list`, `clash/AIIP.list`, `clash/TelegramIP.list`, `clash/ChinaIP.list`
+- ASN (`behavior: classical`): `clash/ChinaASN.list`
+
 ## License & Attribution
 
 This compiler and aggregated distribution are licensed under **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](./LICENSE) and [UPSTREAM_LICENSES.md](./UPSTREAM_LICENSES.md) for full upstream credits and licenses.

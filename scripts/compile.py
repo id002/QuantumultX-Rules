@@ -608,6 +608,84 @@ def read_prev_header_and_body(path: Path) -> tuple[str | None, str]:
     return None, txt
 
 
+def write_clash_outputs(
+    cfg: dict[str, Any],
+    compiled: dict[str, list[tuple[str, str]]],
+    prev_dir: Path | None,
+    out_dir: Path,
+    now_ts: str,
+    changed_files: list[str],
+) -> dict[str, Any]:
+    """Emit native Mihomo / Clash Verge Rev text rule-providers alongside QX lists."""
+    clash_dir = out_dir / "clash"
+    clash_dir.mkdir(parents=True, exist_ok=True)
+    prev_clash_dir = (prev_dir / "clash") if prev_dir else None
+    clash_manifest: dict[str, Any] = {}
+
+    def emit(key: str, fname: str, behavior: str, lines: list[str]) -> None:
+        body = ("\n".join(lines) + "\n") if lines else ""
+        if CJK_RE.search(body):
+            raise RuntimeError(f"Non-ASCII CJK characters detected in clash output clash/{fname}")
+        prev_header, prev_body = (None, "")
+        if prev_clash_dir:
+            prev_header, prev_body = read_prev_header_and_body(prev_clash_dir / fname)
+        if prev_header and prev_body == body:
+            header = prev_header
+            ts_status = "unchanged"
+        else:
+            header = f"# Updated: {now_ts}"
+            ts_status = "updated"
+            changed_files.append(f"clash/{fname}")
+        full_bytes = (header + "\n" + body).encode("utf-8")
+        (clash_dir / fname).write_bytes(full_bytes)
+        clash_manifest[key] = {
+            "file": f"clash/{fname}",
+            "behavior": behavior,
+            "format": "text",
+            "count": len(lines),
+            "bytes": len(full_bytes),
+            "sha256": hashlib.sha256(body.encode("utf-8")).hexdigest()[:16],
+            "updated_header": header,
+            "status": ts_status,
+        }
+
+    for b in cfg["domain_bundles"]:
+        name = b["name"]
+        fname = b["file"]
+        dom_lines: list[str] = []
+        kw_lines: list[str] = []
+        for rt, val in compiled[name]:
+            if rt == "host":
+                dom_lines.append(val)
+            elif rt == "host-suffix":
+                dom_lines.append(f"+.{val}")
+            elif rt == "host-keyword":
+                kw_lines.append(f"DOMAIN-KEYWORD,{val}")
+        emit(name, fname, "domain", dom_lines)
+        if name == "Reject" or kw_lines:
+            kw_key = f"{name}Keyword"
+            kw_fname = f"{kw_key}.list"
+            emit(kw_key, kw_fname, "classical", kw_lines)
+
+    for b in cfg["ip_bundles"]:
+        name = b["name"]
+        fname = b["file"]
+        cidr_lines: list[str] = []
+        asn_lines: list[str] = []
+        for rt, val in compiled[name]:
+            if rt in ("ip-cidr", "ip6-cidr"):
+                cidr_lines.append(val)
+            elif rt == "ip-asn":
+                asn_lines.append(f"IP-ASN,{val}")
+            # Note: trailing geoip, cn is represented natively as GEOIP,CN,DIRECT in Mihomo rules
+        emit(name, fname, "ipcidr", cidr_lines)
+        if name == "ChinaIP" or asn_lines:
+            asn_key = "ChinaASN" if name == "ChinaIP" else f"{name}ASN"
+            emit(asn_key, f"{asn_key}.list", "classical", asn_lines)
+
+    return clash_manifest
+
+
 def write_outputs(
     cfg: dict[str, Any],
     compiled: dict[str, list[tuple[str, str]]],
@@ -659,10 +737,20 @@ def write_outputs(
             "stats": source_stats[name]["_summary"],
         }
 
+    clash_bundles = write_clash_outputs(
+        cfg=cfg,
+        compiled=compiled,
+        prev_dir=prev_dir,
+        out_dir=out_dir,
+        now_ts=now_ts,
+        changed_files=changed_files,
+    )
+
     manifest = {
         "compiled_at": now_ts,
         "changed_files": changed_files,
         "bundles": manifest_bundles,
+        "clash_bundles": clash_bundles,
         "upstream_health": health,
     }
     (out_dir / "manifest.json").write_bytes(
