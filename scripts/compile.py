@@ -25,6 +25,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -58,7 +59,8 @@ def fetch_text(url: str, cache: dict[str, str], timeout: int = 45) -> str:
         },
     )
     last_err: Exception | None = None
-    for attempt in range(1, 4):
+    backoff = (2, 5, 10, 15)
+    for attempt in range(1, 6):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 if getattr(resp, "status", 200) != 200:
@@ -70,8 +72,9 @@ def fetch_text(url: str, cache: dict[str, str], timeout: int = 45) -> str:
                 return data
         except Exception as exc:
             last_err = exc
-            if attempt == 3:
-                raise RuntimeError(f"Failed to fetch {url} after 3 attempts: {last_err}") from exc
+            if attempt == 5:
+                raise RuntimeError(f"Failed to fetch {url} after 5 attempts: {last_err}") from exc
+            time.sleep(backoff[attempt - 1])
     raise RuntimeError(f"Unreachable fetch error for {url}")
 
 
