@@ -1,0 +1,21 @@
+# Updated: 2026-12-27 13:50:08 +08:00
+host, ad.12306.cn, direct
+host, apd-pcdnwxlogin.teg.tencent-cloud.net, direct
+host, bdtj.tagtic.cn, direct
+host, fairplay.l.qq.com, direct
+host, livew.l.qq.com, direct
+host, log.mmstat.com, direct
+host, msg.umeng.com, direct
+host, msg.umengcloud.com, direct
+host, sdk.alibaba.com.ailbaba.me, direct
+host, sdkapp.uve.weibo.com, direct
+host, sycm.mmstat.com, direct
+host, vd.l.qq.com, direct
+host, vi.l.qq.com, direct
+host-suffix, bilivideo.cn, direct
+host-suffix, bilivideo.com, direct
+host-suffix, dns.weixin.qq.com, direct
+host-suffix, dns.weixin.qq.com.cn, direct
+host-suffix, dsx.ac, direct
+host-suffix, stats.qiumibao.com, direct
+host-suffix, umiwi.com, direct

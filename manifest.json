@@ -1,0 +1,232 @@
+{
+  "compiled_at": "2026-12-27 13:50:08 +08:00",
+  "changed_files": [
+    "DirectFix.list",
+    "AI.list",
+    "Reject.list",
+    "Google.list",
+    "Apple.list",
+    "Streaming.list",
+    "Proxy.list",
+    "ChinaDomain.list",
+    "RejectIP.list",
+    "AIIP.list",
+    "TelegramIP.list",
+    "ChinaIP.list"
+  ],
+  "bundles": {
+    "DirectFix": {
+      "file": "DirectFix.list",
+      "policy": "direct",
+      "count": 20,
+      "bytes": 703,
+      "sha256": "54ec4b32f00e4161",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 20,
+        "removed_same_dup": 0,
+        "removed_higher_exact": 0,
+        "removed_protected": 0
+      }
+    },
+    "AI": {
+      "file": "AI.list",
+      "policy": "AI",
+      "count": 291,
+      "bytes": 9820,
+      "sha256": "25a53279af5af2c9",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 291,
+        "removed_same_dup": 74,
+        "removed_higher_exact": 0,
+        "removed_protected": 0
+      }
+    },
+    "Reject": {
+      "file": "Reject.list",
+      "policy": "reject",
+      "count": 106393,
+      "bytes": 4263842,
+      "sha256": "03a3192c0f0cdefb",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 106393,
+        "removed_same_dup": 14,
+        "removed_higher_exact": 8,
+        "removed_protected": 19
+      }
+    },
+    "Google": {
+      "file": "Google.list",
+      "policy": "Google",
+      "count": 891,
+      "bytes": 30783,
+      "sha256": "3e0964317417ae42",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 891,
+        "removed_same_dup": 183,
+        "removed_higher_exact": 73,
+        "removed_protected": 0
+      }
+    },
+    "Apple": {
+      "file": "Apple.list",
+      "policy": "Apple",
+      "count": 1662,
+      "bytes": 63176,
+      "sha256": "412eb04e74d0f313",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 1662,
+        "removed_same_dup": 0,
+        "removed_higher_exact": 5,
+        "removed_protected": 0
+      }
+    },
+    "Streaming": {
+      "file": "Streaming.list",
+      "policy": "Streaming",
+      "count": 312,
+      "bytes": 12734,
+      "sha256": "88142ad57d95db50",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 312,
+        "removed_same_dup": 0,
+        "removed_higher_exact": 2,
+        "removed_protected": 0
+      }
+    },
+    "Proxy": {
+      "file": "Proxy.list",
+      "policy": "PROXY",
+      "count": 23613,
+      "bytes": 810617,
+      "sha256": "ad0bb308f60bf901",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 23613,
+        "removed_same_dup": 35,
+        "removed_higher_exact": 2853,
+        "removed_protected": 0
+      }
+    },
+    "ChinaDomain": {
+      "file": "ChinaDomain.list",
+      "policy": "direct",
+      "count": 107893,
+      "bytes": 3626662,
+      "sha256": "708112c2e070b325",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 107893,
+        "removed_same_dup": 72,
+        "removed_higher_exact": 1362,
+        "removed_protected": 0
+      }
+    },
+    "RejectIP": {
+      "file": "RejectIP.list",
+      "policy": "reject",
+      "count": 13,
+      "bytes": 488,
+      "sha256": "a1c1bbc20976049b",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 13,
+        "removed_same_dup": 0,
+        "removed_higher_exact": 0
+      }
+    },
+    "AIIP": {
+      "file": "AIIP.list",
+      "policy": "AI",
+      "count": 2,
+      "bytes": 98,
+      "sha256": "695bd27b646bdde2",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 2,
+        "removed_same_dup": 0,
+        "removed_higher_exact": 0
+      }
+    },
+    "TelegramIP": {
+      "file": "TelegramIP.list",
+      "policy": "PROXY",
+      "count": 12,
+      "bytes": 427,
+      "sha256": "22130cc1cf7dcb73",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 12,
+        "removed_same_dup": 0,
+        "removed_higher_exact": 0
+      }
+    },
+    "ChinaIP": {
+      "file": "ChinaIP.list",
+      "policy": "direct",
+      "count": 10481,
+      "bytes": 296320,
+      "sha256": "a112b68f263958b0",
+      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
+      "status": "updated",
+      "stats": {
+        "final_count": 10481,
+        "removed_same_dup": 0,
+        "removed_higher_exact": 0
+      }
+    }
+  },
+  "upstream_health": [
+    {
+      "repo": "id002/QuantumultX",
+      "license": "Personal",
+      "archived": false,
+      "pushed_at": "2026-12-26T18:12:47",
+      "status": "OK"
+    },
+    {
+      "repo": "MetaCubeX/meta-rules-dat",
+      "license": "GPL-3.0",
+      "archived": false,
+      "pushed_at": "2026-12-27T01:47:50",
+      "status": "OK"
+    },
+    {
+      "repo": "privacy-protection-tools/anti-AD",
+      "license": "MIT",
+      "archived": false,
+      "pushed_at": "2026-12-25T23:06:02",
+      "status": "OK"
+    },
+    {
+      "repo": "TG-Twilight/AWAvenue-Ads-Rule",
+      "license": "GPL-3.0",
+      "archived": false,
+      "pushed_at": "2026-12-26T16:31:43",
+      "status": "OK"
+    },
+    {
+      "repo": "VirgilClyne/GetSomeFries",
+      "license": "GPL-3.0",
+      "archived": false,
+      "pushed_at": "2026-11-12T12:32:13",
+      "status": "OK"
+    }
+  ]
+}

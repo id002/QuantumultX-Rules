@@ -1,0 +1,14 @@
+# Updated: 2026-12-27 13:50:08 +08:00
+ip-cidr, 111.20.26.186/32, reject
+ip-cidr, 112.84.130.73/32, reject
+ip-cidr, 116.142.251.100/32, reject
+ip-cidr, 116.177.251.215/32, reject
+ip-cidr, 120.77.173.114/32, reject
+ip-cidr, 123.56.23.22/32, reject
+ip-cidr, 14.29.101.160/32, reject
+ip-cidr, 14.29.101.168/32, reject
+ip-cidr, 14.29.101.169/32, reject
+ip-cidr, 182.254.116.116/32, reject
+ip-cidr, 203.205.137.89/32, reject
+ip-cidr, 218.77.192.51/32, reject
+ip-cidr, 38.190.225.166/32, reject
