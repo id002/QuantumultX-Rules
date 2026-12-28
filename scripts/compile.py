@@ -39,6 +39,8 @@ DOMAIN_TYPES = ("host", "host-suffix", "host-keyword")
 IP_TYPES = ("ip-cidr", "ip6-cidr", "ip-asn", "geoip")
 
 DOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$")
+TLD_RE = re.compile(r"^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+RESERVED_LOCAL_TLDS = frozenset({"local", "localhost", "localdomain", "arpa", "internal", "lan", "home", "invalid", "example", "test"})
 UPDATED_RE = re.compile(r"^#\s*Updated:\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+[+-]\d{2}:\d{2}$")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
@@ -86,10 +88,14 @@ def clean_inline_comment(line: str) -> str:
     return line.strip()
 
 
-def is_valid_domain(dom: str) -> bool:
+def is_valid_domain(dom: str, allow_tld: bool = False) -> bool:
     if not dom or len(dom) > 253:
         return False
-    return bool(DOMAIN_RE.match(dom))
+    if DOMAIN_RE.match(dom):
+        return True
+    if allow_tld and "." not in dom and dom not in RESERVED_LOCAL_TLDS and TLD_RE.match(dom):
+        return True
+    return False
 
 
 def parse_cidr(raw: str) -> tuple[str, str] | None:
@@ -214,7 +220,10 @@ def parse_source_entries(
 
         # Validate & route by kind
         if rt in DOMAIN_TYPES:
-            if rt in ("host", "host-suffix") and not is_valid_domain(val):
+            if rt == "host" and not is_valid_domain(val, allow_tld=False):
+                stats["skipped_invalid"] += 1
+                continue
+            if rt == "host-suffix" and not is_valid_domain(val, allow_tld=True):
                 stats["skipped_invalid"] += 1
                 continue
             if want_kind != "domain":
@@ -237,7 +246,7 @@ def parse_source_entries(
 def domain_covered_by_suffixes(domain: str, suffixes: set[str]) -> str | None:
     """Return matching suffix if domain equals or is a subdomain of any suffix in suffixes."""
     parts = domain.split(".")
-    for i in range(len(parts) - 1):
+    for i in range(len(parts)):
         cand = ".".join(parts[i:])
         if cand in suffixes:
             return cand
@@ -313,6 +322,13 @@ def compile_bundles(
 
             # Extra safety for Reject bundle
             if name == "Reject":
+                # 0. Never allow bare single-label TLDs (e.g. .cn / .com) in Reject
+                if rt == "host-suffix" and "." not in val:
+                    removed_protected += 1
+                    conflict_log.append(
+                        f"[DROP-TLD-REJECT] Reject dropped bare TLD host-suffix,{val}"
+                    )
+                    continue
                 # 1. Never keep a host/host-suffix that matches protected core domains
                 if rt in ("host", "host-suffix"):
                     if val in never_block_domains:
@@ -422,7 +438,7 @@ def match_domain_sequential(
     """Simulate Quantumult X strict top-to-bottom matching (match-optimization OFF)."""
     d = domain.lower().rstrip(".")
     parts = d.split(".")
-    cand_suffixes = {".".join(parts[i:]) for i in range(len(parts) - 1)}
+    cand_suffixes = {".".join(parts[i:]) for i in range(len(parts))}
 
     for bname in domain_bundle_order:
         hosts: set[str] = set()
@@ -487,7 +503,7 @@ def run_golden_tests(
     for case in golden.get("domain_tests", []):
         target = case["target"].lower()
         parts = target.split(".")
-        cand_suffixes = [".".join(parts[i:]) for i in range(len(parts) - 1)]
+        cand_suffixes = [".".join(parts[i:]) for i in range(len(parts))]
         got_bundle = None
         got_policy = None
         got_rule = None

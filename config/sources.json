@@ -29,6 +29,7 @@
   "curated_direct_unbreak": [
     ["host-suffix", "dns.weixin.qq.com"],
     ["host-suffix", "dns.weixin.qq.com.cn"],
+    ["host-suffix", "aedns.weixin.qq.com"],
     ["host-suffix", "bilivideo.com"],
     ["host-suffix", "bilivideo.cn"],
     ["host-suffix", "umiwi.com"],
@@ -94,6 +95,9 @@
     "spotify.com",
     "tiktokv.com",
     "weixin.qq.com",
+    "aedns.weixin.qq.com",
+    "qpic.cn",
+    "qlogo.cn",
     "wechat.com",
     "qq.com",
     "microsoft.com",
