@@ -1,23 +1,23 @@
-# Conflict & Build Audit Report (2026-12-27 15:33:45 +08:00)
-# Changed rule files: AI.list, clash/AI.list
+# Conflict & Build Audit Report (2026-12-28 10:53:45 +08:00)
+# Changed rule files: DirectFix.list, Reject.list, Google.list, Apple.list, Proxy.list, ChinaDomain.list, clash/DirectFix.list, clash/Reject.list, clash/Google.list, clash/Apple.list, clash/Proxy.list, clash/ChinaDomain.list
 
 ## Bundle Summary
-- DirectFix.list     |      20 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
-- AI.list            |     293 rules |    9 KB | updated   | dup=74 higher=0 protected=0
-- Reject.list        |  106393 rules | 4163 KB | unchanged | dup=14 higher=8 protected=19
-- Google.list        |     891 rules |   30 KB | unchanged | dup=183 higher=73 protected=0
-- Apple.list         |    1662 rules |   61 KB | unchanged | dup=0 higher=5 protected=0
+- DirectFix.list     |      21 rules |    0 KB | updated   | dup=0 higher=0 protected=0
+- AI.list            |     293 rules |    9 KB | unchanged | dup=74 higher=0 protected=0
+- Reject.list        |  106392 rules | 4163 KB | updated   | dup=14 higher=9 protected=19
+- Google.list        |     905 rules |   30 KB | updated   | dup=184 higher=73 protected=0
+- Apple.list         |    1663 rules |   61 KB | updated   | dup=0 higher=5 protected=0
 - Streaming.list     |     312 rules |   12 KB | unchanged | dup=0 higher=2 protected=0
-- Proxy.list         |   23613 rules |  791 KB | unchanged | dup=35 higher=2853 protected=0
-- ChinaDomain.list   |  107893 rules | 3541 KB | unchanged | dup=72 higher=1362 protected=0
+- Proxy.list         |   23663 rules |  792 KB | updated   | dup=35 higher=2868 protected=0
+- ChinaDomain.list   |  107950 rules | 3543 KB | updated   | dup=72 higher=1362 protected=0
 - RejectIP.list      |      13 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AIIP.list          |       2 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - TelegramIP.list    |      12 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - ChinaIP.list       |   10481 rules |  289 KB | unchanged | dup=0 higher=0 protected=0
 
 ## Upstream Health
-- id002/QuantumultX                  | Personal   | pushed=2026-12-27T07:33:25 | OK
-- MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-27T01:47:50 | OK
+- id002/QuantumultX                  | Personal   | pushed=2026-12-27T16:07:18 | OK
+- MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-28T02:18:24 | OK
 - privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-25T23:06:02 | OK
 - TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-26T16:31:43 | OK
 - VirgilClyne/GetSomeFries           | GPL-3.0    | pushed=2026-11-12T12:32:13 | OK
@@ -25,6 +25,7 @@
 ## Sample Conflict Resolutions (500 logged)
 [DROP-EXACT] Reject(reject) dropped host-suffix,featuregates.org -> already owned by AI(AI)
 [DROP-PROTECTED] Reject dropped host-suffix,clientservices.googleapis.com -> in reject_never_block_domains
+[DROP-EXACT] Reject(reject) dropped host-suffix,aedns.weixin.qq.com -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host-suffix,dns.weixin.qq.com.cn -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host-suffix,statsigapi.net -> already owned by AI(AI)
 [DROP-EXACT] Reject(reject) dropped host,ad.12306.cn -> already owned by DirectFix(direct)
@@ -241,6 +242,7 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,analytics.tiktok.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,analytics.vk.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,analytics.vpc.duolingo.com -> already owned by Reject(reject)
+[DROP-EXACT] Proxy(PROXY) dropped host-suffix,android -> already owned by Google(Google)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,android.com -> already owned by Google(Google)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,androidify.com -> already owned by Google(Google)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,angulardart.org -> already owned by Google(Google)
@@ -275,6 +277,7 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,appl.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,appl4e.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,appla.com -> already owned by Apple(Apple)
+[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-cloudkit.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-darwin.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-darwin.net -> already owned by Apple(Apple)
@@ -320,6 +323,3 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.af -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.au -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.bo -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.br -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.co -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.de -> already owned by Apple(Apple)

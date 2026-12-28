@@ -1,4 +1,4 @@
-# Updated: 2026-12-27 13:50:08 +08:00
+# Updated: 2026-12-28 10:53:45 +08:00
 host, 1500020991.vodplayer.wxamedia.com, reject
 host, 1500022744.vodplayer.wxamedia.com, reject
 host, 1500026601.vodplayer.wxamedia.com, reject
@@ -8447,7 +8447,6 @@ host-suffix, aec.shjk123.net, reject
 host-suffix, aecid.santanderbank.com, reject
 host-suffix, aecpm.alicdn.com, reject
 host-suffix, aed08832da.com, reject
-host-suffix, aedns.weixin.qq.com, reject
 host-suffix, aeeg5idiuenbi7erger.com, reject
 host-suffix, aeethbxljqnet.site, reject
 host-suffix, aeewjq.dr-vegefru.com, reject

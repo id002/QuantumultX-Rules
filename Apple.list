@@ -1,4 +1,4 @@
-# Updated: 2026-12-27 13:50:08 +08:00
+# Updated: 2026-12-28 10:53:45 +08:00
 host, a1.mzstatic.com, Apple
 host, a2.mzstatic.com, Apple
 host, a3.mzstatic.com, Apple
@@ -308,6 +308,7 @@ host-suffix, appl-e.com, Apple
 host-suffix, appl.com, Apple
 host-suffix, appl4e.com, Apple
 host-suffix, appla.com, Apple
+host-suffix, apple, Apple
 host-suffix, apple-appstore.cn, Apple
 host-suffix, apple-cloudkit.com, Apple
 host-suffix, apple-darwin.com, Apple

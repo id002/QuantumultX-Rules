@@ -1,20 +1,30 @@
 {
-  "compiled_at": "2026-12-27 15:33:45 +08:00",
+  "compiled_at": "2026-12-28 10:53:45 +08:00",
   "changed_files": [
-    "AI.list",
-    "clash/AI.list"
+    "DirectFix.list",
+    "Reject.list",
+    "Google.list",
+    "Apple.list",
+    "Proxy.list",
+    "ChinaDomain.list",
+    "clash/DirectFix.list",
+    "clash/Reject.list",
+    "clash/Google.list",
+    "clash/Apple.list",
+    "clash/Proxy.list",
+    "clash/ChinaDomain.list"
   ],
   "bundles": {
     "DirectFix": {
       "file": "DirectFix.list",
       "policy": "direct",
-      "count": 20,
-      "bytes": 703,
-      "sha256": "54ec4b32f00e4161",
-      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
-      "status": "unchanged",
+      "count": 21,
+      "bytes": 744,
+      "sha256": "d28d70cad40d601c",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 20,
+        "final_count": 21,
         "removed_same_dup": 0,
         "removed_higher_exact": 0,
         "removed_protected": 0
@@ -27,7 +37,7 @@
       "bytes": 9903,
       "sha256": "7e2d38c5e8f8e687",
       "updated_header": "# Updated: 2026-12-27 15:33:45 +08:00",
-      "status": "updated",
+      "status": "unchanged",
       "stats": {
         "final_count": 293,
         "removed_same_dup": 74,
@@ -38,29 +48,29 @@
     "Reject": {
       "file": "Reject.list",
       "policy": "reject",
-      "count": 106393,
-      "bytes": 4263842,
-      "sha256": "03a3192c0f0cdefb",
-      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
-      "status": "unchanged",
+      "count": 106392,
+      "bytes": 4263801,
+      "sha256": "d63c77d3e905eef3",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 106393,
+        "final_count": 106392,
         "removed_same_dup": 14,
-        "removed_higher_exact": 8,
+        "removed_higher_exact": 9,
         "removed_protected": 19
       }
     },
     "Google": {
       "file": "Google.list",
       "policy": "Google",
-      "count": 891,
-      "bytes": 30783,
-      "sha256": "3e0964317417ae42",
-      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
-      "status": "unchanged",
+      "count": 905,
+      "bytes": 31176,
+      "sha256": "a22218a83bff31c2",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 891,
-        "removed_same_dup": 183,
+        "final_count": 905,
+        "removed_same_dup": 184,
         "removed_higher_exact": 73,
         "removed_protected": 0
       }
@@ -68,13 +78,13 @@
     "Apple": {
       "file": "Apple.list",
       "policy": "Apple",
-      "count": 1662,
-      "bytes": 63176,
-      "sha256": "412eb04e74d0f313",
-      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
-      "status": "unchanged",
+      "count": 1663,
+      "bytes": 63202,
+      "sha256": "77d2cb67325cc8b5",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 1662,
+        "final_count": 1663,
         "removed_same_dup": 0,
         "removed_higher_exact": 5,
         "removed_protected": 0
@@ -98,28 +108,28 @@
     "Proxy": {
       "file": "Proxy.list",
       "policy": "PROXY",
-      "count": 23613,
-      "bytes": 810617,
-      "sha256": "ad0bb308f60bf901",
-      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
-      "status": "unchanged",
+      "count": 23663,
+      "bytes": 811956,
+      "sha256": "3e67901bd9f9492d",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 23613,
+        "final_count": 23663,
         "removed_same_dup": 35,
-        "removed_higher_exact": 2853,
+        "removed_higher_exact": 2868,
         "removed_protected": 0
       }
     },
     "ChinaDomain": {
       "file": "ChinaDomain.list",
       "policy": "direct",
-      "count": 107893,
-      "bytes": 3626662,
-      "sha256": "708112c2e070b325",
-      "updated_header": "# Updated: 2026-12-27 13:50:08 +08:00",
-      "status": "unchanged",
+      "count": 107950,
+      "bytes": 3628398,
+      "sha256": "8fbdb6eba189746b",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 107893,
+        "final_count": 107950,
         "removed_same_dup": 72,
         "removed_higher_exact": 1362,
         "removed_protected": 0
@@ -187,11 +197,11 @@
       "file": "clash/DirectFix.list",
       "behavior": "domain",
       "format": "text",
-      "count": 20,
-      "bytes": 388,
-      "sha256": "6ec73e2ebfc54962",
-      "updated_header": "# Updated: 2026-12-27 15:14:55 +08:00",
-      "status": "unchanged"
+      "count": 21,
+      "bytes": 410,
+      "sha256": "f5810c96bc2994b0",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated"
     },
     "AI": {
       "file": "clash/AI.list",
@@ -201,17 +211,17 @@
       "bytes": 5888,
       "sha256": "58bbb7c6af634426",
       "updated_header": "# Updated: 2026-12-27 15:33:45 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "Reject": {
       "file": "clash/Reject.list",
       "behavior": "domain",
       "format": "text",
-      "count": 106389,
-      "bytes": 2247174,
-      "sha256": "99c08461000e9a65",
-      "updated_header": "# Updated: 2026-12-27 15:14:55 +08:00",
-      "status": "unchanged"
+      "count": 106388,
+      "bytes": 2247152,
+      "sha256": "b846fe9fee158b55",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated"
     },
     "RejectKeyword": {
       "file": "clash/RejectKeyword.list",
@@ -227,21 +237,21 @@
       "file": "clash/Google.list",
       "behavior": "domain",
       "format": "text",
-      "count": 891,
-      "bytes": 14444,
-      "sha256": "3c0bcc472d1d2886",
-      "updated_header": "# Updated: 2026-12-27 15:14:55 +08:00",
-      "status": "unchanged"
+      "count": 905,
+      "bytes": 14571,
+      "sha256": "c5d54c82034643ec",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated"
     },
     "Apple": {
       "file": "clash/Apple.list",
       "behavior": "domain",
       "format": "text",
-      "count": 1662,
-      "bytes": 34500,
-      "sha256": "9f3ab20ae8645367",
-      "updated_header": "# Updated: 2026-12-27 15:14:55 +08:00",
-      "status": "unchanged"
+      "count": 1663,
+      "bytes": 34508,
+      "sha256": "26bd25c9e1055d49",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated"
     },
     "Streaming": {
       "file": "clash/Streaming.list",
@@ -257,21 +267,21 @@
       "file": "clash/Proxy.list",
       "behavior": "domain",
       "format": "text",
-      "count": 23613,
-      "bytes": 386783,
-      "sha256": "063a02da791e050a",
-      "updated_header": "# Updated: 2026-12-27 15:14:55 +08:00",
-      "status": "unchanged"
+      "count": 23663,
+      "bytes": 387222,
+      "sha256": "38e4e6176105fd3f",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated"
     },
     "ChinaDomain": {
       "file": "clash/ChinaDomain.list",
       "behavior": "domain",
       "format": "text",
-      "count": 107893,
-      "bytes": 1577205,
-      "sha256": "a393cbdc06f38c3e",
-      "updated_header": "# Updated: 2026-12-27 15:14:55 +08:00",
-      "status": "unchanged"
+      "count": 107950,
+      "bytes": 1577858,
+      "sha256": "4e6014a301f0724c",
+      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
+      "status": "updated"
     },
     "RejectIP": {
       "file": "clash/RejectIP.list",
@@ -329,14 +339,14 @@
       "repo": "id002/QuantumultX",
       "license": "Personal",
       "archived": false,
-      "pushed_at": "2026-12-27T07:33:25",
+      "pushed_at": "2026-12-27T16:07:18",
       "status": "OK"
     },
     {
       "repo": "MetaCubeX/meta-rules-dat",
       "license": "GPL-3.0",
       "archived": false,
-      "pushed_at": "2026-12-27T01:47:50",
+      "pushed_at": "2026-12-28T02:18:24",
       "status": "OK"
     },
     {

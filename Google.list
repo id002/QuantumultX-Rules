@@ -1,4 +1,4 @@
-# Updated: 2026-12-27 13:50:08 +08:00
+# Updated: 2026-12-28 10:53:45 +08:00
 host, 2mdn-cn.net, Google
 host, 2mdn.net, Google
 host, admob-cn.com, Google
@@ -125,6 +125,7 @@ host-suffix, actifio.com, Google
 host-suffix, adgoogle.net, Google
 host-suffix, admeld.com, Google
 host-suffix, adtrafficquality.google, Google
+host-suffix, android, Google
 host-suffix, android.com, Google
 host-suffix, androidify.com, Google
 host-suffix, angulardart.org, Google
@@ -232,6 +233,7 @@ host-suffix, bumptunes.com, Google
 host-suffix, campuslondon.com, Google
 host-suffix, certificate-transparency.org, Google
 host-suffix, charlestonroadregistry.com, Google
+host-suffix, chrome, Google
 host-suffix, chrome.com, Google
 host-suffix, chromebook.com, Google
 host-suffix, chromecast.com, Google
@@ -259,6 +261,7 @@ host-suffix, dartlang.org, Google
 host-suffix, dartpad.dev, Google
 host-suffix, dartsearch.net, Google
 host-suffix, dataliberation.org, Google
+host-suffix, dclk, Google
 host-suffix, debug.com, Google
 host-suffix, debugproject.com, Google
 host-suffix, deps.dev, Google
@@ -290,6 +293,7 @@ host-suffix, g.co, Google
 host-suffix, g.dev, Google
 host-suffix, g.page, Google
 host-suffix, gateway.dev, Google
+host-suffix, gbiz, Google
 host-suffix, gcr.io, Google
 host-suffix, gerritcodereview.com, Google
 host-suffix, get.app, Google
@@ -303,7 +307,9 @@ host-suffix, ggoogle.com, Google
 host-suffix, ggpht.com, Google
 host-suffix, gipscorp.com, Google
 host-suffix, gkecnapps.cn, Google
+host-suffix, gle, Google
 host-suffix, globaledu.org, Google
+host-suffix, gmail, Google
 host-suffix, gmail.com, Google
 host-suffix, gmodules.com, Google
 host-suffix, go-lang.com, Google
@@ -318,9 +324,11 @@ host-suffix, golang.net, Google
 host-suffix, golang.org, Google
 host-suffix, gonglchuangl.net, Google
 host-suffix, goo.gl, Google
+host-suffix, goog, Google
 host-suffix, googel.com, Google
 host-suffix, googil.com, Google
 host-suffix, googl.com, Google
+host-suffix, google, Google
 host-suffix, google-access.net, Google
 host-suffix, google-syndication.com, Google
 host-suffix, google.ad, Google
@@ -562,6 +570,7 @@ host-suffix, gstatic.cn, Google
 host-suffix, gstatic.com, Google
 host-suffix, gstaticcnapps.cn, Google
 host-suffix, gsuite.com, Google
+host-suffix, guge, Google
 host-suffix, gvt0.com, Google
 host-suffix, gvt1-cn.com, Google
 host-suffix, gvt1.com, Google
@@ -571,6 +580,7 @@ host-suffix, gvt5.com, Google
 host-suffix, gvt6.com, Google
 host-suffix, gvt7.com, Google
 host-suffix, gvt9.com, Google
+host-suffix, hangout, Google
 host-suffix, haplorrhini.com, Google
 host-suffix, hdrplusdata.org, Google
 host-suffix, hey.boo, Google
@@ -606,6 +616,7 @@ host-suffix, moodstocks.com, Google
 host-suffix, near.by, Google
 host-suffix, nest.com, Google
 host-suffix, new.day, Google
+host-suffix, nexus, Google
 host-suffix, nomulus.foo, Google
 host-suffix, oauthz.com, Google
 host-suffix, on.here, Google
@@ -711,14 +722,17 @@ host-suffix, x.company, Google
 host-suffix, x.team, Google
 host-suffix, xn--9kr7l.com, Google
 host-suffix, xn--9trs65b.com, Google
+host-suffix, xn--flw351e, Google
 host-suffix, xn--flw351e.com, Google
 host-suffix, xn--ggle-55da.com, Google
 host-suffix, xn--gogl-0nd52e.com, Google
 host-suffix, xn--gogl-1nd42e.com, Google
 host-suffix, xn--ngstr-lra8j.com, Google
 host-suffix, xn--p8j9a0d9c9a.xn--q9jyb4c, Google
+host-suffix, xn--qcka1pmc, Google
 host-suffix, xplr.co, Google
 host-suffix, youtu.be, Google
+host-suffix, youtube, Google
 host-suffix, youtube-3rd-party.com, Google
 host-suffix, youtube-nocookie.com, Google
 host-suffix, youtube-ui.l.google.com, Google

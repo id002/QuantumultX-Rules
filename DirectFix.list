@@ -1,4 +1,4 @@
-# Updated: 2026-12-27 13:50:08 +08:00
+# Updated: 2026-12-28 10:53:45 +08:00
 host, ad.12306.cn, direct
 host, apd-pcdnwxlogin.teg.tencent-cloud.net, direct
 host, bdtj.tagtic.cn, direct
@@ -12,6 +12,7 @@ host, sdkapp.uve.weibo.com, direct
 host, sycm.mmstat.com, direct
 host, vd.l.qq.com, direct
 host, vi.l.qq.com, direct
+host-suffix, aedns.weixin.qq.com, direct
 host-suffix, bilivideo.cn, direct
 host-suffix, bilivideo.com, direct
 host-suffix, dns.weixin.qq.com, direct
