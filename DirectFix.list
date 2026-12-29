@@ -1,8 +1,11 @@
-# Updated: 2026-12-28 10:53:45 +08:00
+# Updated: 2026-12-29 12:31:05 +08:00
 host, ad.12306.cn, direct
 host, apd-pcdnwxlogin.teg.tencent-cloud.net, direct
 host, bdtj.tagtic.cn, direct
+host, connect.g.cn, direct
+host, crl.microsoft.com, direct
 host, fairplay.l.qq.com, direct
+host, grs.hicloud.com, direct
 host, livew.l.qq.com, direct
 host, log.mmstat.com, direct
 host, msg.umeng.com, direct
@@ -13,10 +16,15 @@ host, sycm.mmstat.com, direct
 host, vd.l.qq.com, direct
 host, vi.l.qq.com, direct
 host-suffix, aedns.weixin.qq.com, direct
+host-suffix, auth.wosms.cn, direct
 host-suffix, bilivideo.cn, direct
 host-suffix, bilivideo.com, direct
 host-suffix, dns.weixin.qq.com, direct
 host-suffix, dns.weixin.qq.com.cn, direct
 host-suffix, dsx.ac, direct
+host-suffix, hmrz.wo.cn, direct
+host-suffix, icitymobile.mobi, direct
+host-suffix, id6.me, direct
+host-suffix, push.heytapmobile.com, direct
 host-suffix, stats.qiumibao.com, direct
 host-suffix, umiwi.com, direct

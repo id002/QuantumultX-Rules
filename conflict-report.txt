@@ -1,23 +1,23 @@
-# Conflict & Build Audit Report (2026-12-29 11:47:38 +08:00)
-# Changed rule files: Google.list, Apple.list, Proxy.list, ChinaDomain.list, clash/Google.list, clash/Apple.list, clash/Proxy.list, clash/ChinaDomain.list
+# Conflict & Build Audit Report (2026-12-29 12:31:05 +08:00)
+# Changed rule files: DirectFix.list, AI.list, Reject.list, Google.list, Apple.list, Proxy.list, ChinaIP.list, clash/DirectFix.list, clash/AI.list, clash/Reject.list, clash/Google.list, clash/Apple.list, clash/Proxy.list, clash/ChinaASN.list
 
 ## Bundle Summary
-- DirectFix.list     |      21 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
-- AI.list            |     293 rules |    9 KB | unchanged | dup=74 higher=0 protected=0
-- Reject.list        |  108212 rules | 4232 KB | unchanged | dup=14 higher=9 protected=20
-- Google.list        |     891 rules |   30 KB | updated   | dup=184 higher=73 protected=14
-- Apple.list         |    1662 rules |   61 KB | updated   | dup=0 higher=5 protected=1
+- DirectFix.list     |      29 rules |    0 KB | updated   | dup=0 higher=0 protected=0
+- AI.list            |     297 rules |    9 KB | updated   | dup=74 higher=0 protected=0
+- Reject.list        |  108205 rules | 4232 KB | updated   | dup=14 higher=13 protected=23
+- Google.list        |     913 rules |   30 KB | updated   | dup=198 higher=72 protected=14
+- Apple.list         |    1663 rules |   61 KB | updated   | dup=0 higher=5 protected=1
 - Streaming.list     |     312 rules |   12 KB | unchanged | dup=0 higher=2 protected=0
-- Proxy.list         |   23613 rules |  791 KB | updated   | dup=35 higher=2853 protected=65
-- ChinaDomain.list   |  107884 rules | 3541 KB | updated   | dup=72 higher=1372 protected=56
+- Proxy.list         |   23597 rules |  790 KB | updated   | dup=36 higher=2867 protected=65
+- ChinaDomain.list   |  107884 rules | 3541 KB | unchanged | dup=72 higher=1372 protected=56
 - RejectIP.list      |      13 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AIIP.list          |       2 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - TelegramIP.list    |      12 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
-- ChinaIP.list       |   10481 rules |  289 KB | unchanged | dup=0 higher=0 protected=0
+- ChinaIP.list       |   10480 rules |  289 KB | updated   | dup=0 higher=0 protected=0
 
 ## Upstream Health
-- id002/QuantumultX                  | Personal   | pushed=2026-12-27T16:07:18 | OK
-- MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-28T02:18:24 | OK
+- id002/QuantumultX                  | Personal   | pushed=2026-12-29T04:30:46 | OK
+- MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-29T04:21:24 | OK
 - privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-29T02:00:59 | OK
 - TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-28T18:52:06 | OK
 - VirgilClyne/GetSomeFries           | GPL-3.0    | pushed=2026-11-12T12:32:13 | OK
@@ -25,12 +25,17 @@
 ## Sample Conflict Resolutions (617 logged)
 [DROP-EXACT] Reject(reject) dropped host-suffix,featuregates.org -> already owned by AI(AI)
 [DROP-PROTECTED] Reject dropped host-suffix,clientservices.googleapis.com -> in reject_never_block_domains
+[DROP-PROTECTED] Reject dropped host-suffix,gvt2.com -> in reject_never_block_domains
+[DROP-EXACT] Reject(reject) dropped host-suffix,id6.me -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host-suffix,aedns.weixin.qq.com -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host-suffix,dns.weixin.qq.com.cn -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host-suffix,statsigapi.net -> already owned by AI(AI)
+[DROP-EXACT] Reject(reject) dropped host-suffix,hmrz.wo.cn -> already owned by DirectFix(direct)
+[DROP-EXACT] Reject(reject) dropped host-suffix,auth.wosms.cn -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host,ad.12306.cn -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host,apd-pcdnwxlogin.teg.tencent-cloud.net -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host,api.statsig.com -> already owned by AI(AI)
+[DROP-EXACT] Reject(reject) dropped host,grs.hicloud.com -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host,sdkapp.uve.weibo.com -> already owned by DirectFix(direct)
 [DROP-EXACT] Reject(reject) dropped host,vi.l.qq.com -> already owned by DirectFix(direct)
 [DROP-EXACT] Google(Google) dropped host-suffix,ads.youtube.com -> already owned by Reject(reject)
@@ -99,7 +104,6 @@
 [DROP-EXACT] Google(Google) dropped host-suffix,googletraveladservices.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,googlevads-cn.com -> already owned by Reject(reject)
 [DROP-BARE-TLD] Google dropped bare TLD host-suffix,guge
-[DROP-EXACT] Google(Google) dropped host-suffix,gvt2.com -> already owned by Reject(reject)
 [DROP-BARE-TLD] Google dropped bare TLD host-suffix,hangout
 [DROP-EXACT] Google(Google) dropped host-suffix,mail-ads.google.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,marketingplatform.google.com -> already owned by Reject(reject)
@@ -319,7 +323,3 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-usa.net -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-watch.com.ru -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.ae -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.at -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.be -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.bg -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.bs -> already owned by Apple(Apple)

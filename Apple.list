@@ -1,4 +1,4 @@
-# Updated: 2026-12-29 11:47:38 +08:00
+# Updated: 2026-12-29 12:31:05 +08:00
 host, a1.mzstatic.com, Apple
 host, a2.mzstatic.com, Apple
 host, a3.mzstatic.com, Apple
@@ -76,6 +76,7 @@ host, cstat.apple.com, Apple
 host, cstat.cdn-apple.com, Apple
 host, dd-cdn.origin-apple.com.akadns.net, Apple
 host, dejavu.apple.com, Apple
+host, device-config.pcms.apple.com, Apple
 host, devimages-cdn.apple.com, Apple
 host, devstreaming-cdn.apple.com, Apple
 host, discussionschinese.apple.com, Apple

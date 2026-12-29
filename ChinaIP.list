@@ -1,4 +1,4 @@
-# Updated: 2026-12-27 13:50:08 +08:00
+# Updated: 2026-12-29 12:31:05 +08:00
 ip-cidr, 1.1.8.0/24, direct
 ip-cidr, 1.116.0.0/15, direct
 ip-cidr, 1.119.0.0/17, direct
@@ -5437,7 +5437,6 @@ ip-asn, 131578, direct
 ip-asn, 132019, direct
 ip-asn, 132147, direct
 ip-asn, 132153, direct
-ip-asn, 132203, direct
 ip-asn, 132225, direct
 ip-asn, 132352, direct
 ip-asn, 132437, direct

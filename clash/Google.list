@@ -1,4 +1,4 @@
-# Updated: 2026-12-29 11:47:38 +08:00
+# Updated: 2026-12-29 12:31:05 +08:00
 2mdn-cn.net
 2mdn.net
 admob-cn.com
@@ -72,6 +72,7 @@ gstaticadssl.l.google.com
 gtm.oasisfeng.com
 i.pki.goog
 imasdk.googleapis.com
+jnn-pa.googleapis.com
 mtalk.google.com
 o.pki.goog
 ocsp.pki.goog
@@ -109,6 +110,7 @@ tools.google.com
 update.crashlytics.com
 update.googleapis.com
 wear.googleapis.com
+wide-youtube.l.google.com
 www-google-analytics.l.google.com
 www-googletagmanager.l.google.com
 www.destinationurl.com
@@ -116,11 +118,16 @@ www.gstatic.com
 www.pxcc.com
 www.recaptcha-cn.net
 www.recaptcha.net
+youtube-ui.l.google.com
+youtube.googleapis.com
+youtubeembeddedplayer.googleapis.com
+youtubei.googleapis.com
 yt3.googleusercontent.com
 +.1e100.net
 +.1ucrs.com
 +.265.com
 +.466453.com
++.about.google
 +.actifio.com
 +.adgoogle.net
 +.admeld.com
@@ -266,6 +273,7 @@ yt3.googleusercontent.com
 +.devsitetest.how
 +.dialogflow.com
 +.digitalassetlinks.org
++.dns.google
 +.docs.new
 +.episodic.com
 +.fastlane.ci
@@ -282,6 +290,7 @@ yt3.googleusercontent.com
 +.flutter.dev
 +.flutterapp.com
 +.foofle.com
++.forms.gle
 +.froogle.com
 +.fuchsia.dev
 +.g-tun.com
@@ -318,6 +327,7 @@ yt3.googleusercontent.com
 +.golang.org
 +.gonglchuangl.net
 +.goo.gl
++.goo.gle
 +.googel.com
 +.googil.com
 +.googl.com
@@ -566,6 +576,7 @@ yt3.googleusercontent.com
 +.gvt1-cn.com
 +.gvt1.com
 +.gvt2-cn.com
++.gvt2.com
 +.gvt3.com
 +.gvt5.com
 +.gvt6.com
@@ -646,6 +657,7 @@ yt3.googleusercontent.com
 +.revolv.com
 +.ridepenguin.com
 +.run.app
++.safety.google
 +.savethedate.foo
 +.saynow.com
 +.schemer.com
@@ -658,6 +670,7 @@ yt3.googleusercontent.com
 +.stadia.dev
 +.stcroixmosquito.com
 +.stcroixmosquitoproject.com
++.store.google
 +.studywatchbyverily.com
 +.studywatchbyverily.org
 +.stxmosquito.com
@@ -698,7 +711,6 @@ yt3.googleusercontent.com
 +.weltweitwachsen.de
 +.whatbrowser.org
 +.whats.new
-+.wide-youtube.l.google.com
 +.widevine.com
 +.withgoogle.com
 +.withyoutube.com
@@ -721,7 +733,6 @@ yt3.googleusercontent.com
 +.youtu.be
 +.youtube-3rd-party.com
 +.youtube-nocookie.com
-+.youtube-ui.l.google.com
 +.youtube.ae
 +.youtube.al
 +.youtube.am
@@ -745,11 +756,16 @@ yt3.googleusercontent.com
 +.youtube.co.id
 +.youtube.co.il
 +.youtube.co.in
++.youtube.co.it
 +.youtube.co.jp
 +.youtube.co.ke
 +.youtube.co.kr
 +.youtube.co.ma
++.youtube.co.me
++.youtube.co.ni
++.youtube.co.nl
 +.youtube.co.nz
++.youtube.co.rs
 +.youtube.co.th
 +.youtube.co.tz
 +.youtube.co.ug
@@ -767,6 +783,7 @@ yt3.googleusercontent.com
 +.youtube.com.br
 +.youtube.com.by
 +.youtube.com.co
++.youtube.com.cy
 +.youtube.com.do
 +.youtube.com.ec
 +.youtube.com.ee
@@ -780,6 +797,7 @@ yt3.googleusercontent.com
 +.youtube.com.hr
 +.youtube.com.jm
 +.youtube.com.jo
++.youtube.com.kh
 +.youtube.com.kw
 +.youtube.com.lb
 +.youtube.com.lv
@@ -812,17 +830,19 @@ yt3.googleusercontent.com
 +.youtube.cz
 +.youtube.de
 +.youtube.dk
++.youtube.ec
 +.youtube.ee
 +.youtube.es
 +.youtube.fi
 +.youtube.fr
 +.youtube.ge
-+.youtube.googleapis.com
 +.youtube.gr
 +.youtube.gt
 +.youtube.hk
++.youtube.hn
 +.youtube.hr
 +.youtube.hu
++.youtube.id
 +.youtube.ie
 +.youtube.in
 +.youtube.iq
@@ -833,6 +853,7 @@ yt3.googleusercontent.com
 +.youtube.kr
 +.youtube.kz
 +.youtube.la
++.youtube.li
 +.youtube.lk
 +.youtube.lt
 +.youtube.lu
@@ -874,8 +895,8 @@ yt3.googleusercontent.com
 +.youtube.ug
 +.youtube.uy
 +.youtube.vn
++.youtubebrandcast.com
 +.youtubeeducation.com
-+.youtubeembeddedplayer.googleapis.com
 +.youtubefanfest.com
 +.youtubegaming.com
 +.youtubego.co.id
@@ -884,9 +905,10 @@ yt3.googleusercontent.com
 +.youtubego.com.br
 +.youtubego.id
 +.youtubego.in
-+.youtubei.googleapis.com
 +.youtubekids.com
 +.youtubemobilesupport.com
++.youtubemusic.com
++.youtubetv.com
 +.yt.be
 +.ytimg.com
 +.zukunftswerkstatt.de

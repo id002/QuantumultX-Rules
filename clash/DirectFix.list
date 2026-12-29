@@ -1,8 +1,11 @@
-# Updated: 2026-12-28 10:53:45 +08:00
+# Updated: 2026-12-29 12:31:05 +08:00
 ad.12306.cn
 apd-pcdnwxlogin.teg.tencent-cloud.net
 bdtj.tagtic.cn
+connect.g.cn
+crl.microsoft.com
 fairplay.l.qq.com
+grs.hicloud.com
 livew.l.qq.com
 log.mmstat.com
 msg.umeng.com
@@ -13,10 +16,15 @@ sycm.mmstat.com
 vd.l.qq.com
 vi.l.qq.com
 +.aedns.weixin.qq.com
++.auth.wosms.cn
 +.bilivideo.cn
 +.bilivideo.com
 +.dns.weixin.qq.com
 +.dns.weixin.qq.com.cn
 +.dsx.ac
++.hmrz.wo.cn
++.icitymobile.mobi
++.id6.me
++.push.heytapmobile.com
 +.stats.qiumibao.com
 +.umiwi.com

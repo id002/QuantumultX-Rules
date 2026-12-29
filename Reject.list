@@ -1,4 +1,4 @@
-# Updated: 2026-12-29 11:06:45 +08:00
+# Updated: 2026-12-29 12:31:05 +08:00
 host, 1500020991.vodplayer.wxamedia.com, reject
 host, 1500022744.vodplayer.wxamedia.com, reject
 host, 1500026601.vodplayer.wxamedia.com, reject
@@ -425,7 +425,6 @@ host, googletagservices-cn.com, reject
 host, gorgon.youdao.com, reject
 host, gromore.pangolin-sdk-toutiao.com, reject
 host, grs.dbankcloud.com, reject
-host, grs.hicloud.com, reject
 host, gslb.hpplay.cn, reject
 host, gvideo.qpic.cn, reject
 host, gw5.push.mcp.weibo.cn, reject
@@ -13321,7 +13320,6 @@ host-suffix, australiarevival.com, reject
 host-suffix, ausubospict.click, reject
 host-suffix, autchoog.net, reject
 host-suffix, auth.carte-gr.total.fr, reject
-host-suffix, auth.wosms.cn, reject
 host-suffix, authcaptcha.com, reject
 host-suffix, authedmine.com, reject
 host-suffix, authedmine.eu, reject
@@ -22793,7 +22791,6 @@ host-suffix, crjpgate.com, reject
 host-suffix, crjpingate.com, reject
 host-suffix, crjshop.com, reject
 host-suffix, crkyencdcmrlf.online, reject
-host-suffix, crl.microsoft.com, reject
 host-suffix, crm-analytics.imweb.ru, reject
 host-suffix, crm-eve.b2b.alibaba-inc.com, reject
 host-suffix, crm.casabaca.com, reject
@@ -39670,7 +39667,6 @@ host-suffix, grqrkjxpltwso.site, reject
 host-suffix, grrcatioxryksn.com, reject
 host-suffix, grrfeedqkfmbq.site, reject
 host-suffix, grs.dbankcloud.com, reject
-host-suffix, grs.hicloud.com, reject
 host-suffix, grsm.io, reject
 host-suffix, grtexch.com, reject
 host-suffix, grtijxakkewcj.site, reject
@@ -40004,7 +40000,6 @@ host-suffix, gvsbtyngvsmoe.online, reject
 host-suffix, gvsevgkqvgixo.site, reject
 host-suffix, gvshyqntzohcmg.com, reject
 host-suffix, gvszsbtolzipu.site, reject
-host-suffix, gvt2.com, reject
 host-suffix, gvvoeqokbsewm.space, reject
 host-suffix, gvwdjhwpwivby.website, reject
 host-suffix, gvwjiasjlk.com, reject
@@ -41774,7 +41769,6 @@ host-suffix, hmqmdnkyafnp.com, reject
 host-suffix, hmrexwpljiarn.site, reject
 host-suffix, hmrgdccbkg.com, reject
 host-suffix, hmrkspftaxlsp.space, reject
-host-suffix, hmrz.wo.cn, reject
 host-suffix, hmsicrcafchwt.website, reject
 host-suffix, hmstats.com, reject
 host-suffix, hmtaffqcjfofsr.com, reject
@@ -43205,7 +43199,6 @@ host-suffix, id.nbcuni.com, reject
 host-suffix, id1.cn, reject
 host-suffix, id5-sync.com, reject
 host-suffix, id5-tech.io, reject
-host-suffix, id6.me, reject
 host-suffix, id8zba92r.com, reject
 host-suffix, ida.cnool.net, reject
 host-suffix, idavmk1276.com, reject

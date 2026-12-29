@@ -1,4 +1,4 @@
-# Updated: 2026-12-27 15:33:45 +08:00
+# Updated: 2026-12-29 12:31:05 +08:00
 host, accountscenter.meta.com, AI
 host, ai.meta.com, AI
 host, aicode.clients.google.com, AI
@@ -31,6 +31,7 @@ host, copilot-proxy.githubusercontent.com, AI
 host, copilot-telemetry-service.githubusercontent.com, AI
 host, copilot-telemetry.githubusercontent.com, AI
 host, copilot-workspace.githubnext.com, AI
+host, copilot.github.com, AI
 host, copilotprodattachments.blob.core.windows.net, AI
 host, daily-cloudcode-pa.googleapis.com, AI
 host, gateway.bingviz.microsoft.net, AI
@@ -69,6 +70,7 @@ host, robinfrontend-pa.googleapis.com, AI
 host, servd-anthropic-website.b-cdn.net, AI
 host, services.bingapis.com, AI
 host, static.xx.fbcdn.net, AI
+host, stitch.googleapis.com, AI
 host, sydney.bing.com, AI
 host, waa-pa.googleapis.com, AI
 host, webchannel-alkalimakersuite-pa.clients.google.com, AI
@@ -78,6 +80,7 @@ host, www.meta.com, AI
 host-suffix, agentclientprotocol.com, AI
 host-suffix, ai.com, AI
 host-suffix, ai.dev, AI
+host-suffix, ai.google, AI
 host-suffix, ai.google.dev, AI
 host-suffix, ai.meta.com, AI
 host-suffix, ai.studio, AI
@@ -269,6 +272,7 @@ host-suffix, sider.ai, AI
 host-suffix, sora.com, AI
 host-suffix, spicywriter.com, AI
 host-suffix, statsigapi.net, AI
+host-suffix, stitch.google.com, AI
 host-suffix, stitch.withgoogle.com, AI
 host-suffix, suno.ai, AI
 host-suffix, suno.com, AI
