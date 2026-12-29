@@ -1,4 +1,4 @@
-# Updated: 2026-12-28 10:53:45 +08:00
+# Updated: 2026-12-29 11:47:38 +08:00
 host, 1l-hit.mail.ru, PROXY
 host, 1l-hit.vkplay.ru, PROXY
 host, 1password.drift.click, PROXY
@@ -1095,7 +1095,6 @@ host-suffix, adskengpr.net, PROXY
 host-suffix, adtcc.com, PROXY
 host-suffix, adtidy.net, PROXY
 host-suffix, adtidy.org, PROXY
-host-suffix, adult, PROXY
 host-suffix, adult-doujin-free-information-bureau.officialblog.jp, PROXY
 host-suffix, adult-h.com, PROXY
 host-suffix, adult-home-videos.com, PROXY
@@ -1708,7 +1707,6 @@ host-suffix, amatorialesesso.com, PROXY
 host-suffix, amatporn.com, PROXY
 host-suffix, amatura.com, PROXY
 host-suffix, amazingcuckold.com, PROXY
-host-suffix, amazon, PROXY
 host-suffix, amazon-fashions.com, PROXY
 host-suffix, amazon-jp-recruiting.com, PROXY
 host-suffix, amazon-lantern.com, PROXY
@@ -2537,7 +2535,6 @@ host-suffix, awesomeent.co.kr, PROXY
 host-suffix, awetv.com, PROXY
 host-suffix, awflapp.top, PROXY
 host-suffix, awjq.cc, PROXY
-host-suffix, aws, PROXY
 host-suffix, aws-iot-hackathon.com, PROXY
 host-suffix, aws.com, PROXY
 host-suffix, aws.dev, PROXY
@@ -2734,7 +2731,6 @@ host-suffix, bayvoice.net, PROXY
 host-suffix, bb-chat.tv, PROXY
 host-suffix, bb33.net, PROXY
 host-suffix, bbbaihu.vip, PROXY
-host-suffix, bbc, PROXY
 host-suffix, bbc-anal.com, PROXY
 host-suffix, bbc-reporting-api.app, PROXY
 host-suffix, bbc.co.uk, PROXY
@@ -3232,7 +3228,6 @@ host-suffix, blogspot.cat, PROXY
 host-suffix, blogtd.org, PROXY
 host-suffix, blogterest.net, PROXY
 host-suffix, bloodshed.net, PROXY
-host-suffix, bloomberg, PROXY
 host-suffix, bloomberg.co.jp, PROXY
 host-suffix, bloomberg.co.kr, PROXY
 host-suffix, bloomberg.com, PROXY
@@ -3302,7 +3297,6 @@ host-suffix, bmia.org, PROXY
 host-suffix, bmj.com, PROXY
 host-suffix, bml.info, PROXY
 host-suffix, bmonkeys.net, PROXY
-host-suffix, bmw, PROXY
 host-suffix, bmw-abudhabi.com, PROXY
 host-suffix, bmw-adventskalender.com, PROXY
 host-suffix, bmw-albania.com, PROXY
@@ -3880,7 +3874,6 @@ host-suffix, briantreepayments.tv, PROXY
 host-suffix, briarproject.org, PROXY
 host-suffix, bridge-studio.co.uk, PROXY
 host-suffix, bridgebim.com, PROXY
-host-suffix, bridgestone, PROXY
 host-suffix, bridgestone-asiapacific.com, PROXY
 host-suffix, bridgestone-bandag.com, PROXY
 host-suffix, bridgestone-brand.com, PROXY
@@ -4239,7 +4232,6 @@ host-suffix, candycumcity.com, PROXY
 host-suffix, candypleasure.com, PROXY
 host-suffix, cangku.moe, PROXY
 host-suffix, canny.io, PROXY
-host-suffix, canon, PROXY
 host-suffix, canon-cee.com, PROXY
 host-suffix, canon-cmos-sensors.com, PROXY
 host-suffix, canon-cna.com, PROXY
@@ -4522,7 +4514,6 @@ host-suffix, cepacol.ca, PROXY
 host-suffix, cepacol.com, PROXY
 host-suffix, ceramics-cadcam.com, PROXY
 host-suffix, cerdas.com, PROXY
-host-suffix, cern, PROXY
 host-suffix, cern.ch, PROXY
 host-suffix, cert-gib.com, PROXY
 host-suffix, cert-gib.ru, PROXY
@@ -4726,7 +4717,6 @@ host-suffix, cinny.in, PROXY
 host-suffix, cios.org, PROXY
 host-suffix, circle19.org, PROXY
 host-suffix, cirosantilli.com, PROXY
-host-suffix, cisco, PROXY
 host-suffix, cisco-returns.com, PROXY
 host-suffix, cisco-warrantyfinder.com, PROXY
 host-suffix, cisco.com, PROXY
@@ -5558,7 +5548,6 @@ host-suffix, delets.cash, PROXY
 host-suffix, delets.online, PROXY
 host-suffix, delicious.com.au, PROXY
 host-suffix, delivery-club.ru, PROXY
-host-suffix, dell, PROXY
 host-suffix, dell.ac, PROXY
 host-suffix, dell.am, PROXY
 host-suffix, dell.at, PROXY
@@ -7866,7 +7855,6 @@ host-suffix, flexsig.com, PROXY
 host-suffix, flgjustice.org, PROXY
 host-suffix, fli8.xyz, PROXY
 host-suffix, flic.kr, PROXY
-host-suffix, flickr, PROXY
 host-suffix, flickr.com, PROXY
 host-suffix, flickr.net, PROXY
 host-suffix, flipboard.com, PROXY
@@ -7984,7 +7972,6 @@ host-suffix, foundationdns.org, PROXY
 host-suffix, fountmedia.io, PROXY
 host-suffix, fourthinternational.org, PROXY
 host-suffix, fourthns.systems, PROXY
-host-suffix, fox, PROXY
 host-suffix, fox-corporation.com, PROXY
 host-suffix, fox-news.com, PROXY
 host-suffix, fox.com, PROXY
@@ -8929,7 +8916,6 @@ host-suffix, glype.com, PROXY
 host-suffix, glyphsapp.com, PROXY
 host-suffix, gmgard.com, PROXY
 host-suffix, gmgn.ai, PROXY
-host-suffix, gmo, PROXY
 host-suffix, gmo-aozora.com, PROXY
 host-suffix, gmo-app.jp, PROXY
 host-suffix, gmo-c.jp, PROXY
@@ -8981,7 +8967,6 @@ host-suffix, goblocks.com, PROXY
 host-suffix, goblox.com, PROXY
 host-suffix, gobuildx.net, PROXY
 host-suffix, gockhuatviet.com, PROXY
-host-suffix, godaddy, PROXY
 host-suffix, godaddy.com, PROXY
 host-suffix, godaddy.net, PROXY
 host-suffix, godbolt.org, PROXY
@@ -9211,7 +9196,6 @@ host-suffix, guardarian.com, PROXY
 host-suffix, guardianapis.com, PROXY
 host-suffix, guardianapps.co.uk, PROXY
 host-suffix, guardianproject.info, PROXY
-host-suffix, gucci, PROXY
 host-suffix, gucci.com, PROXY
 host-suffix, guccimuseo.com, PROXY
 host-suffix, guccitimeless.com, PROXY
@@ -9362,7 +9346,6 @@ host-suffix, hayya.ae, PROXY
 host-suffix, hbabit.com, PROXY
 host-suffix, hbfile.net, PROXY
 host-suffix, hbg.com, PROXY
-host-suffix, hbo, PROXY
 host-suffix, hbo-europe.com, PROXY
 host-suffix, hbo.ba, PROXY
 host-suffix, hbo.bg, PROXY
@@ -9786,7 +9769,6 @@ host-suffix, hkpeanut.com, PROXY
 host-suffix, hkporn.net, PROXY
 host-suffix, hkreadingcity.net, PROXY
 host-suffix, hkreporter.com, PROXY
-host-suffix, hkt, PROXY
 host-suffix, hkt-enterprise.com, PROXY
 host-suffix, hkt-eye.com, PROXY
 host-suffix, hkt.com, PROXY
@@ -10115,7 +10097,6 @@ host-suffix, hrichina.org, PROXY
 host-suffix, hrntt.org, PROXY
 host-suffix, hrtek.ru, PROXY
 host-suffix, hrw.org, PROXY
-host-suffix, hsbc, PROXY
 host-suffix, hsbc-alternatives.de, PROXY
 host-suffix, hsbc-transactionservices.de, PROXY
 host-suffix, hsbc-zertifikate.de, PROXY
@@ -10319,7 +10300,6 @@ host-suffix, ibkr.eu, PROXY
 host-suffix, ibkr.ie, PROXY
 host-suffix, ibkrguides.com, PROXY
 host-suffix, ibllc.com, PROXY
-host-suffix, ibm, PROXY
 host-suffix, ibm.com, PROXY
 host-suffix, ibm.eu, PROXY
 host-suffix, ibm.net, PROXY
@@ -10634,7 +10614,6 @@ host-suffix, imagineecommerce.com, PROXY
 host-suffix, imago-images.com, PROXY
 host-suffix, imaypb.com, PROXY
 host-suffix, imb.org, PROXY
-host-suffix, imdb, PROXY
 host-suffix, imdb.com, PROXY
 host-suffix, imdb.to, PROXY
 host-suffix, img.ly, PROXY
@@ -11049,7 +11028,6 @@ host-suffix, inthenameofconfuciusmovie.com, PROXY
 host-suffix, intimateinvasions.com, PROXY
 host-suffix, intporn.com, PROXY
 host-suffix, intramuscularinjection.info, PROXY
-host-suffix, intuit, PROXY
 host-suffix, intuit-gopayment.com, PROXY
 host-suffix, intuit.ca, PROXY
 host-suffix, intuit.co.uk, PROXY
@@ -11288,7 +11266,6 @@ host-suffix, jav4you.org, PROXY
 host-suffix, jav789.com, PROXY
 host-suffix, jav889.xyz, PROXY
 host-suffix, jav9999.com, PROXY
-host-suffix, java, PROXY
 host-suffix, java.com, PROXY
 host-suffix, java.net, PROXY
 host-suffix, javakiba.org, PROXY
@@ -11863,7 +11840,6 @@ host-suffix, kimootoko.net, PROXY
 host-suffix, kimosex.com, PROXY
 host-suffix, kindgirls.com, PROXY
 host-suffix, kindindianporn.com, PROXY
-host-suffix, kindle, PROXY
 host-suffix, kindle.co.jp, PROXY
 host-suffix, kindle.co.uk, PROXY
 host-suffix, kindle.com, PROXY
@@ -13235,7 +13211,6 @@ host-suffix, mingshengbao.com, PROXY
 host-suffix, mingw.org, PROXY
 host-suffix, mingwatch.com, PROXY
 host-suffix, minhhue.net, PROXY
-host-suffix, mini, PROXY
 host-suffix, mini-abudhabi.com, PROXY
 host-suffix, mini-antilles.fr, PROXY
 host-suffix, mini-bahrain.com, PROXY
@@ -13521,7 +13496,6 @@ host-suffix, misskey.stream, PROXY
 host-suffix, misskey.yukineko.me, PROXY
 host-suffix, misskeyusercontent.jp, PROXY
 host-suffix, mistresskym.com, PROXY
-host-suffix, mit, PROXY
 host-suffix, mit.edu, PROXY
 host-suffix, mit.net, PROXY
 host-suffix, mitao.bar, PROXY
@@ -14434,7 +14408,6 @@ host-suffix, nhentai.xxx, PROXY
 host-suffix, nhentaihaven.com, PROXY
 host-suffix, nhentaihaven.org, PROXY
 host-suffix, nheos.com, PROXY
-host-suffix, nhk, PROXY
 host-suffix, nhk.jp, PROXY
 host-suffix, nhk.or.jp, PROXY
 host-suffix, nhkworld.jp, PROXY
@@ -14452,7 +14425,6 @@ host-suffix, nichepornsites.com, PROXY
 host-suffix, nichost.ru, PROXY
 host-suffix, nickscipio.com, PROXY
 host-suffix, nicky.xxx, PROXY
-host-suffix, nico, PROXY
 host-suffix, nico-bank.ru, PROXY
 host-suffix, nico.ms, PROXY
 host-suffix, nicochannel.jp, PROXY
@@ -14477,7 +14449,6 @@ host-suffix, nijimiss.moe, PROXY
 host-suffix, nijinchu.com, PROXY
 host-suffix, nijioma.blog, PROXY
 host-suffix, nijiyome.jp, PROXY
-host-suffix, nike, PROXY
 host-suffix, nike-air-max.com, PROXY
 host-suffix, nike-dunksb.com, PROXY
 host-suffix, nike-fr.com, PROXY
@@ -15307,7 +15278,6 @@ host-suffix, opticore.com, PROXY
 host-suffix, optifine.net, PROXY
 host-suffix, optimumssl.com, PROXY
 host-suffix, opus-gaming.com, PROXY
-host-suffix, oracle, PROXY
 host-suffix, oracle.com, PROXY
 host-suffix, oraclecloud.com, PROXY
 host-suffix, oraclefoundation.org, PROXY
@@ -15486,7 +15456,6 @@ host-suffix, palcomix.com, PROXY
 host-suffix, palemoon.org, PROXY
 host-suffix, palestineremix.com, PROXY
 host-suffix, pali.ltd, PROXY
-host-suffix, panasonic, PROXY
 host-suffix, panasonic.com, PROXY
 host-suffix, panasonic.jp, PROXY
 host-suffix, pancakeswap.finance, PROXY
@@ -15718,7 +15687,6 @@ host-suffix, pbxes.com, PROXY
 host-suffix, pbxes.org, PROXY
 host-suffix, pc.com, PROXY
 host-suffix, pca.st, PROXY
-host-suffix, pccw, PROXY
 host-suffix, pccw.com, PROXY
 host-suffix, pccwglobal.com, PROXY
 host-suffix, pccwsolutions.com, PROXY
@@ -16070,7 +16038,6 @@ host-suffix, playsexgames.xxx, PROXY
 host-suffix, playsexygame.com, PROXY
 host-suffix, playshow.io, PROXY
 host-suffix, playshowtv.com, PROXY
-host-suffix, playstation, PROXY
 host-suffix, playstation.com, PROXY
 host-suffix, playstation.net, PROXY
 host-suffix, playstationnetwork.com, PROXY
@@ -16184,7 +16151,6 @@ host-suffix, poringa.net, PROXY
 host-suffix, porkahd.co, PROXY
 host-suffix, porkbun.com, PROXY
 host-suffix, porm.club, PROXY
-host-suffix, porn, PROXY
 host-suffix, porn-bokep.com, PROXY
 host-suffix, porn-comic.com, PROXY
 host-suffix, porn-discounts.com, PROXY
@@ -17641,7 +17607,6 @@ host-suffix, salesforceliveagent.com, PROXY
 host-suffix, salesforcemarketingcloud.com, PROXY
 host-suffix, salvation.org.hk, PROXY
 host-suffix, sambaporno.com, PROXY
-host-suffix, samsung, PROXY
 host-suffix, samsung.com, PROXY
 host-suffix, samsungapps.com, PROXY
 host-suffix, samsungcloud.com, PROXY
@@ -18439,7 +18404,6 @@ host-suffix, skinswap.com, PROXY
 host-suffix, skokka.com, PROXY
 host-suffix, sksarab.top, PROXY
 host-suffix, skunkgirl.cc, PROXY
-host-suffix, sky, PROXY
 host-suffix, sky.com, PROXY
 host-suffix, skyassets.com, PROXY
 host-suffix, skybet.com, PROXY
@@ -18591,7 +18555,6 @@ host-suffix, socium-bank.ru, PROXY
 host-suffix, socks-proxy.net, PROXY
 host-suffix, sockslist.net, PROXY
 host-suffix, socrec.org, PROXY
-host-suffix, softbank, PROXY
 host-suffix, softbank-ipo.com, PROXY
 host-suffix, softbank-jp.com, PROXY
 host-suffix, softbank-robotics.com, PROXY
@@ -18640,7 +18603,6 @@ host-suffix, sonemic.com, PROXY
 host-suffix, songjianjun.com, PROXY
 host-suffix, songofnunu.com, PROXY
 host-suffix, sonorousporn.com, PROXY
-host-suffix, sony, PROXY
 host-suffix, sony-africa.com, PROXY
 host-suffix, sony-asia.com, PROXY
 host-suffix, sony-europe.com, PROXY
@@ -19469,7 +19431,6 @@ host-suffix, taradinhos.com, PROXY
 host-suffix, tarantool.io, PROXY
 host-suffix, tarantoolplus.ru, PROXY
 host-suffix, tardigrade.io, PROXY
-host-suffix, target, PROXY
 host-suffix, target.com, PROXY
 host-suffix, targetimg1.com, PROXY
 host-suffix, tarkov.com, PROXY
@@ -21513,7 +21474,6 @@ host-suffix, voicettank.org, PROXY
 host-suffix, vokevr.com, PROXY
 host-suffix, vol.moe, PROXY
 host-suffix, volna.top, PROXY
-host-suffix, volvo, PROXY
 host-suffix, volvo-truck.nl, PROXY
 host-suffix, volvo.ca, PROXY
 host-suffix, volvo.com, PROXY
@@ -21808,7 +21768,6 @@ host-suffix, wallmama.com, PROXY
 host-suffix, wallpapercasa.com, PROXY
 host-suffix, wallsttv.com, PROXY
 host-suffix, wallzhihu.com, PROXY
-host-suffix, walmart, PROXY
 host-suffix, walmart-content.com, PROXY
 host-suffix, walmart.com, PROXY
 host-suffix, walmart.pharmacy, PROXY
@@ -21921,8 +21880,6 @@ host-suffix, wealth.com.tw, PROXY
 host-suffix, weareebay.com, PROXY
 host-suffix, wearehairy.com, PROXY
 host-suffix, wearn.com, PROXY
-host-suffix, weather, PROXY
-host-suffix, weatherchannel, PROXY
 host-suffix, weav.xyz, PROXY
 host-suffix, web-instagram.net, PROXY
 host-suffix, web2project.net, PROXY
@@ -22628,8 +22585,6 @@ host-suffix, xn--av-o44ep1d.com, PROXY
 host-suffix, xn--b1aechhj6bof8g5a.site, PROXY
 host-suffix, xn--c1acbl2abdlkab1og.xn--p1ai, PROXY
 host-suffix, xn--cck4d8b3009a.com, PROXY
-host-suffix, xn--cckwcxetd, PROXY
-host-suffix, xn--cg4bki, PROXY
 host-suffix, xn--czq75pvv1aj5c.org, PROXY
 host-suffix, xn--d1abkf4ap.fun, PROXY
 host-suffix, xn--d1acpjx3f.xn--p1ai, PROXY
@@ -22650,7 +22605,6 @@ host-suffix, xn--hb4aw0g.com, PROXY
 host-suffix, xn--hckl3e1e8a8ajin0czf.net, PROXY
 host-suffix, xn--hhr917d3fecva.xyz, PROXY
 host-suffix, xn--i2ru8q2qg.com, PROXY
-host-suffix, xn--jlq480n2rg, PROXY
 host-suffix, xn--kcrv3utim32hx9f6qe.com, PROXY
 host-suffix, xn--mts47c3w9b1qr.net, PROXY
 host-suffix, xn--mtswd61ejxq.com, PROXY
@@ -22981,7 +22935,6 @@ host-suffix, yadi.sk, PROXY
 host-suffix, yadori.club, PROXY
 host-suffix, yaeby.info, PROXY
 host-suffix, yaeby.pro, PROXY
-host-suffix, yahoo, PROXY
 host-suffix, yahoo-news.com.hk, PROXY
 host-suffix, yahoo.ae, PROXY
 host-suffix, yahoo.am, PROXY
@@ -23146,11 +23099,9 @@ host-suffix, yam.org.tw, PROXY
 host-suffix, yamagatabank.co.jp, PROXY
 host-suffix, yamaguchibank.co.jp, PROXY
 host-suffix, yamanashibank.co.jp, PROXY
-host-suffix, yamaxun, PROXY
 host-suffix, yamaxun.com, PROXY
 host-suffix, yamoon.club, PROXY
 host-suffix, yande.re, PROXY
-host-suffix, yandex, PROXY
 host-suffix, yandex-bank.net, PROXY
 host-suffix, yandex-team.com, PROXY
 host-suffix, yandex-team.ru, PROXY
@@ -23461,7 +23412,6 @@ host-suffix, zaobao.com.sg, PROXY
 host-suffix, zaobao.sg, PROXY
 host-suffix, zaochenbao.com, PROXY
 host-suffix, zapper.fi, PROXY
-host-suffix, zappos, PROXY
 host-suffix, zarplata.ru, PROXY
 host-suffix, zatrahal.online, PROXY
 host-suffix, zattoo.com, PROXY

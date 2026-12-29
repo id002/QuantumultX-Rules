@@ -1,9 +1,13 @@
 {
-  "compiled_at": "2026-12-29 11:06:45 +08:00",
+  "compiled_at": "2026-12-29 11:47:38 +08:00",
   "changed_files": [
-    "Reject.list",
+    "Google.list",
+    "Apple.list",
+    "Proxy.list",
     "ChinaDomain.list",
-    "clash/Reject.list",
+    "clash/Google.list",
+    "clash/Apple.list",
+    "clash/Proxy.list",
     "clash/ChinaDomain.list"
   ],
   "bundles": {
@@ -44,7 +48,7 @@
       "bytes": 4334023,
       "sha256": "9a6bd4b5bc20221f",
       "updated_header": "# Updated: 2026-12-29 11:06:45 +08:00",
-      "status": "updated",
+      "status": "unchanged",
       "stats": {
         "final_count": 108212,
         "removed_same_dup": 14,
@@ -55,31 +59,31 @@
     "Google": {
       "file": "Google.list",
       "policy": "Google",
-      "count": 905,
-      "bytes": 31176,
-      "sha256": "a22218a83bff31c2",
-      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
-      "status": "unchanged",
+      "count": 891,
+      "bytes": 30783,
+      "sha256": "3e0964317417ae42",
+      "updated_header": "# Updated: 2026-12-29 11:47:38 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 905,
+        "final_count": 891,
         "removed_same_dup": 184,
         "removed_higher_exact": 73,
-        "removed_protected": 0
+        "removed_protected": 14
       }
     },
     "Apple": {
       "file": "Apple.list",
       "policy": "Apple",
-      "count": 1663,
-      "bytes": 63202,
-      "sha256": "77d2cb67325cc8b5",
-      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
-      "status": "unchanged",
+      "count": 1662,
+      "bytes": 63176,
+      "sha256": "412eb04e74d0f313",
+      "updated_header": "# Updated: 2026-12-29 11:47:38 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 1663,
+        "final_count": 1662,
         "removed_same_dup": 0,
         "removed_higher_exact": 5,
-        "removed_protected": 0
+        "removed_protected": 1
       }
     },
     "Streaming": {
@@ -100,31 +104,31 @@
     "Proxy": {
       "file": "Proxy.list",
       "policy": "PROXY",
-      "count": 23663,
-      "bytes": 811956,
-      "sha256": "3e67901bd9f9492d",
-      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
-      "status": "unchanged",
+      "count": 23613,
+      "bytes": 810617,
+      "sha256": "ad0bb308f60bf901",
+      "updated_header": "# Updated: 2026-12-29 11:47:38 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 23663,
+        "final_count": 23613,
         "removed_same_dup": 35,
-        "removed_higher_exact": 2868,
-        "removed_protected": 0
+        "removed_higher_exact": 2853,
+        "removed_protected": 65
       }
     },
     "ChinaDomain": {
       "file": "ChinaDomain.list",
       "policy": "direct",
-      "count": 107940,
-      "bytes": 3628041,
-      "sha256": "eb84389d8c6cd923",
-      "updated_header": "# Updated: 2026-12-29 11:06:45 +08:00",
+      "count": 107884,
+      "bytes": 3626329,
+      "sha256": "dbad90e459c78069",
+      "updated_header": "# Updated: 2026-12-29 11:47:38 +08:00",
       "status": "updated",
       "stats": {
-        "final_count": 107940,
+        "final_count": 107884,
         "removed_same_dup": 72,
         "removed_higher_exact": 1372,
-        "removed_protected": 0
+        "removed_protected": 56
       }
     },
     "RejectIP": {
@@ -213,7 +217,7 @@
       "bytes": 2282884,
       "sha256": "4218417db97f17d5",
       "updated_header": "# Updated: 2026-12-29 11:06:45 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "RejectKeyword": {
       "file": "clash/RejectKeyword.list",
@@ -229,21 +233,21 @@
       "file": "clash/Google.list",
       "behavior": "domain",
       "format": "text",
-      "count": 905,
-      "bytes": 14571,
-      "sha256": "c5d54c82034643ec",
-      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
-      "status": "unchanged"
+      "count": 891,
+      "bytes": 14444,
+      "sha256": "3c0bcc472d1d2886",
+      "updated_header": "# Updated: 2026-12-29 11:47:38 +08:00",
+      "status": "updated"
     },
     "Apple": {
       "file": "clash/Apple.list",
       "behavior": "domain",
       "format": "text",
-      "count": 1663,
-      "bytes": 34508,
-      "sha256": "26bd25c9e1055d49",
-      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
-      "status": "unchanged"
+      "count": 1662,
+      "bytes": 34500,
+      "sha256": "9f3ab20ae8645367",
+      "updated_header": "# Updated: 2026-12-29 11:47:38 +08:00",
+      "status": "updated"
     },
     "Streaming": {
       "file": "clash/Streaming.list",
@@ -259,20 +263,20 @@
       "file": "clash/Proxy.list",
       "behavior": "domain",
       "format": "text",
-      "count": 23663,
-      "bytes": 387222,
-      "sha256": "38e4e6176105fd3f",
-      "updated_header": "# Updated: 2026-12-28 10:53:45 +08:00",
-      "status": "unchanged"
+      "count": 23613,
+      "bytes": 386783,
+      "sha256": "063a02da791e050a",
+      "updated_header": "# Updated: 2026-12-29 11:47:38 +08:00",
+      "status": "updated"
     },
     "ChinaDomain": {
       "file": "clash/ChinaDomain.list",
       "behavior": "domain",
       "format": "text",
-      "count": 107940,
-      "bytes": 1577691,
-      "sha256": "9963235b7cd09ab3",
-      "updated_header": "# Updated: 2026-12-29 11:06:45 +08:00",
+      "count": 107884,
+      "bytes": 1577043,
+      "sha256": "69cc9a7e96eb7074",
+      "updated_header": "# Updated: 2026-12-29 11:47:38 +08:00",
       "status": "updated"
     },
     "RejectIP": {

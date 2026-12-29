@@ -1,15 +1,15 @@
-# Conflict & Build Audit Report (2026-12-29 11:06:45 +08:00)
-# Changed rule files: Reject.list, ChinaDomain.list, clash/Reject.list, clash/ChinaDomain.list
+# Conflict & Build Audit Report (2026-12-29 11:47:38 +08:00)
+# Changed rule files: Google.list, Apple.list, Proxy.list, ChinaDomain.list, clash/Google.list, clash/Apple.list, clash/Proxy.list, clash/ChinaDomain.list
 
 ## Bundle Summary
 - DirectFix.list     |      21 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AI.list            |     293 rules |    9 KB | unchanged | dup=74 higher=0 protected=0
-- Reject.list        |  108212 rules | 4232 KB | updated   | dup=14 higher=9 protected=20
-- Google.list        |     905 rules |   30 KB | unchanged | dup=184 higher=73 protected=0
-- Apple.list         |    1663 rules |   61 KB | unchanged | dup=0 higher=5 protected=0
+- Reject.list        |  108212 rules | 4232 KB | unchanged | dup=14 higher=9 protected=20
+- Google.list        |     891 rules |   30 KB | updated   | dup=184 higher=73 protected=14
+- Apple.list         |    1662 rules |   61 KB | updated   | dup=0 higher=5 protected=1
 - Streaming.list     |     312 rules |   12 KB | unchanged | dup=0 higher=2 protected=0
-- Proxy.list         |   23663 rules |  792 KB | unchanged | dup=35 higher=2868 protected=0
-- ChinaDomain.list   |  107940 rules | 3543 KB | updated   | dup=72 higher=1372 protected=0
+- Proxy.list         |   23613 rules |  791 KB | updated   | dup=35 higher=2853 protected=65
+- ChinaDomain.list   |  107884 rules | 3541 KB | updated   | dup=72 higher=1372 protected=56
 - RejectIP.list      |      13 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AIIP.list          |       2 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - TelegramIP.list    |      12 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
@@ -22,7 +22,7 @@
 - TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-28T18:52:06 | OK
 - VirgilClyne/GetSomeFries           | GPL-3.0    | pushed=2026-11-12T12:32:13 | OK
 
-## Sample Conflict Resolutions (500 logged)
+## Sample Conflict Resolutions (617 logged)
 [DROP-EXACT] Reject(reject) dropped host-suffix,featuregates.org -> already owned by AI(AI)
 [DROP-PROTECTED] Reject dropped host-suffix,clientservices.googleapis.com -> in reject_never_block_domains
 [DROP-EXACT] Reject(reject) dropped host-suffix,aedns.weixin.qq.com -> already owned by DirectFix(direct)
@@ -35,6 +35,7 @@
 [DROP-EXACT] Reject(reject) dropped host,vi.l.qq.com -> already owned by DirectFix(direct)
 [DROP-EXACT] Google(Google) dropped host-suffix,ads.youtube.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,ggpht.cn -> already owned by Reject(reject)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,youtube
 [DROP-EXACT] Google(Google) dropped host-suffix,0emm.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,2mdn-cn.net -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,2mdn.net -> already owned by Reject(reject)
@@ -52,13 +53,16 @@
 [DROP-EXACT] Google(Google) dropped host-suffix,ai.dev -> already owned by AI(AI)
 [DROP-EXACT] Google(Google) dropped host-suffix,ai.studio -> already owned by AI(AI)
 [DROP-EXACT] Google(Google) dropped host-suffix,analytics-alv.google.com -> already owned by Reject(reject)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,android
 [DROP-EXACT] Google(Google) dropped host-suffix,app-ads-services.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,app-analytics-services-att.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,app-analytics-services.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,app-measurement-cn.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,app-measurement.com -> already owned by Reject(reject)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,chrome
 [DROP-EXACT] Google(Google) dropped host-suffix,cookiechoices.org -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,crashlytics.com -> already owned by Reject(reject)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,dclk
 [DROP-EXACT] Google(Google) dropped host-suffix,deepmind.com -> already owned by AI(AI)
 [DROP-EXACT] Google(Google) dropped host-suffix,doubleclick-cn.net -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,doubleclick.cn -> already owned by Reject(reject)
@@ -67,7 +71,12 @@
 [DROP-EXACT] Google(Google) dropped host-suffix,doubleclick.net -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,fcmatch.google.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,g.ai -> already owned by AI(AI)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,gbiz
 [DROP-EXACT] Google(Google) dropped host-suffix,gemma.ai -> already owned by AI(AI)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,gle
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,gmail
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,goog
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,google
 [DROP-EXACT] Google(Google) dropped host-suffix,google-analytics-cn.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,google-analytics.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,googleadapis.com -> already owned by Reject(reject)
@@ -89,13 +98,18 @@
 [DROP-EXACT] Google(Google) dropped host-suffix,googletraveladservices-cn.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,googletraveladservices.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,googlevads-cn.com -> already owned by Reject(reject)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,guge
 [DROP-EXACT] Google(Google) dropped host-suffix,gvt2.com -> already owned by Reject(reject)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,hangout
 [DROP-EXACT] Google(Google) dropped host-suffix,mail-ads.google.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,marketingplatform.google.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,mobileads.google.com -> already owned by Reject(reject)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,nexus
 [DROP-EXACT] Google(Google) dropped host-suffix,pagead.l.google.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,partnerad.l.google.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,urchin.com -> already owned by Reject(reject)
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,xn--flw351e
+[DROP-BARE-TLD] Google dropped bare TLD host-suffix,xn--qcka1pmc
 [DROP-EXACT] Google(Google) dropped host,adservice.google.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host,app-measurement.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host,beacons.gvt2.com -> already owned by Reject(reject)
@@ -108,6 +122,7 @@
 [DROP-EXACT] Google(Google) dropped host,googletagservices-cn.com -> already owned by Reject(reject)
 [DROP-EXACT] Apple(Apple) dropped host-suffix,advertising.apple.com -> already owned by Reject(reject)
 [DROP-EXACT] Apple(Apple) dropped host-suffix,api-adservices.apple.com -> already owned by Reject(reject)
+[DROP-BARE-TLD] Apple dropped bare TLD host-suffix,apple
 [DROP-EXACT] Apple(Apple) dropped host-suffix,iad.apple.com -> already owned by Reject(reject)
 [DROP-EXACT] Apple(Apple) dropped host-suffix,iadsdk.apple.com -> already owned by Reject(reject)
 [DROP-EXACT] Apple(Apple) dropped host-suffix,qwapi.com -> already owned by Reject(reject)
@@ -206,6 +221,7 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adservice.google.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adsgram.ai -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adtrafficquality.google -> already owned by Google(Google)
+[DROP-BARE-TLD] Proxy dropped bare TLD host-suffix,adult
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adult3dcomics.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adultblogtoplist.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adultfriendfinder.com -> already owned by Reject(reject)
@@ -234,6 +250,7 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,albeats.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,alchemysynth.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,alt-ad.mail.ru -> already owned by Reject(reject)
+[DROP-BARE-TLD] Proxy dropped bare TLD host-suffix,amazon
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,amazon-adsystem.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,an.yandex.ru -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,analytics-alv.google.com -> already owned by Reject(reject)
@@ -242,7 +259,7 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,analytics.tiktok.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,analytics.vk.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,analytics.vpc.duolingo.com -> already owned by Reject(reject)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,android -> already owned by Google(Google)
+[DROP-BARE-TLD] Proxy dropped bare TLD host-suffix,android
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,android.com -> already owned by Google(Google)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,androidify.com -> already owned by Google(Google)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,angulardart.org -> already owned by Google(Google)
@@ -277,7 +294,7 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,appl.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,appl4e.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,appla.com -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple -> already owned by Apple(Apple)
+[DROP-BARE-TLD] Proxy dropped bare TLD host-suffix,apple
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-cloudkit.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-darwin.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-darwin.net -> already owned by Apple(Apple)
@@ -306,20 +323,3 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.be -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.bg -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.bs -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.ca -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.ch -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.cl -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.cm -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co.cr -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co.hu -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co.jp -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co.kr -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co.mz -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co.nz -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co.th -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.co.uk -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.af -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.au -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple.com.bo -> already owned by Apple(Apple)
