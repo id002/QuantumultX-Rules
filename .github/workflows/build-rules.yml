@@ -2,8 +2,8 @@ name: Build and Publish Quantumult X Native Rules
 
 on:
   schedule:
-    # Daily at 20:30 UTC (04:30 CST / UTC+8)
-    - cron: '30 20 * * *'
+    # Daily at 20:17 UTC (04:17 CST / UTC+8, staggered off :00/:30 global peak)
+    - cron: '17 20 * * *'
   push:
     branches: [ main ]
     paths:
