@@ -1,15 +1,15 @@
-# Conflict & Build Audit Report (2026-12-28 10:53:45 +08:00)
-# Changed rule files: DirectFix.list, Reject.list, Google.list, Apple.list, Proxy.list, ChinaDomain.list, clash/DirectFix.list, clash/Reject.list, clash/Google.list, clash/Apple.list, clash/Proxy.list, clash/ChinaDomain.list
+# Conflict & Build Audit Report (2026-12-29 11:06:45 +08:00)
+# Changed rule files: Reject.list, ChinaDomain.list, clash/Reject.list, clash/ChinaDomain.list
 
 ## Bundle Summary
-- DirectFix.list     |      21 rules |    0 KB | updated   | dup=0 higher=0 protected=0
+- DirectFix.list     |      21 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AI.list            |     293 rules |    9 KB | unchanged | dup=74 higher=0 protected=0
-- Reject.list        |  106392 rules | 4163 KB | updated   | dup=14 higher=9 protected=19
-- Google.list        |     905 rules |   30 KB | updated   | dup=184 higher=73 protected=0
-- Apple.list         |    1663 rules |   61 KB | updated   | dup=0 higher=5 protected=0
+- Reject.list        |  108212 rules | 4232 KB | updated   | dup=14 higher=9 protected=20
+- Google.list        |     905 rules |   30 KB | unchanged | dup=184 higher=73 protected=0
+- Apple.list         |    1663 rules |   61 KB | unchanged | dup=0 higher=5 protected=0
 - Streaming.list     |     312 rules |   12 KB | unchanged | dup=0 higher=2 protected=0
-- Proxy.list         |   23663 rules |  792 KB | updated   | dup=35 higher=2868 protected=0
-- ChinaDomain.list   |  107950 rules | 3543 KB | updated   | dup=72 higher=1362 protected=0
+- Proxy.list         |   23663 rules |  792 KB | unchanged | dup=35 higher=2868 protected=0
+- ChinaDomain.list   |  107940 rules | 3543 KB | updated   | dup=72 higher=1372 protected=0
 - RejectIP.list      |      13 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AIIP.list          |       2 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - TelegramIP.list    |      12 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
@@ -18,8 +18,8 @@
 ## Upstream Health
 - id002/QuantumultX                  | Personal   | pushed=2026-12-27T16:07:18 | OK
 - MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-28T02:18:24 | OK
-- privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-25T23:06:02 | OK
-- TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-26T16:31:43 | OK
+- privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-29T02:00:59 | OK
+- TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-28T18:52:06 | OK
 - VirgilClyne/GetSomeFries           | GPL-3.0    | pushed=2026-11-12T12:32:13 | OK
 
 ## Sample Conflict Resolutions (500 logged)
