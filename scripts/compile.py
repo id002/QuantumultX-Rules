@@ -41,6 +41,11 @@ IP_TYPES = ("ip-cidr", "ip6-cidr", "ip-asn", "geoip")
 DOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$")
 TLD_RE = re.compile(r"^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 RESERVED_LOCAL_TLDS = frozenset({"local", "localhost", "localdomain", "arpa", "internal", "lan", "home", "invalid", "example", "test"})
+# Bare single-label TLD host-suffix rules match an entire TLD, so they are
+# only allowed where explicitly whitelisted: ChinaDomain may carry .cn
+# (WeChat qpic/qlogo direct). Any other bare TLD in any bundle is dropped.
+ALLOWED_BARE_TLDS = frozenset({"cn"})
+ALLOWED_BARE_TLD_BUNDLE = "ChinaDomain"
 UPDATED_RE = re.compile(r"^#\s*Updated:\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+[+-]\d{2}:\d{2}$")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
@@ -320,15 +325,20 @@ def compile_bundles(
                     )
                 continue
 
-            # Extra safety for Reject bundle
-            if name == "Reject":
-                # 0. Never allow bare single-label TLDs (e.g. .cn / .com) in Reject
-                if rt == "host-suffix" and "." not in val:
+            # Bare TLD whitelist: a single-label host-suffix (e.g. com)
+            # matches the whole TLD. Only ChinaDomain may keep whitelisted
+            # bare TLDs (cn); every other bundle drops them, including
+            # Reject and ChinaDomain carrying a non-whitelisted TLD.
+            if rt == "host-suffix" and "." not in val:
+                if not (name == ALLOWED_BARE_TLD_BUNDLE and val in ALLOWED_BARE_TLDS):
                     removed_protected += 1
                     conflict_log.append(
-                        f"[DROP-TLD-REJECT] Reject dropped bare TLD host-suffix,{val}"
+                        f"[DROP-BARE-TLD] {name} dropped bare TLD host-suffix,{val}"
                     )
                     continue
+
+            # Extra safety for Reject bundle
+            if name == "Reject":
                 # 1. Never keep a host/host-suffix that matches protected core domains
                 if rt in ("host", "host-suffix"):
                     if val in never_block_domains:
@@ -484,6 +494,46 @@ def run_golden_tests(
     bundle_policy: dict[str, str],
 ) -> list[str]:
     failures: list[str] = []
+
+    # Invariant: no compiled bundle may contain a non-whitelisted bare TLD.
+    for bname, rules in compiled.items():
+        for rt, val in rules:
+            if rt == "host-suffix" and "." not in val:
+                if not (bname == ALLOWED_BARE_TLD_BUNDLE and val in ALLOWED_BARE_TLDS):
+                    failures.append(
+                        f"BARE-TLD FAIL: {bname} contains host-suffix,{val}"
+                    )
+
+    # Synthetic compile-layer regression test: a fake upstream carrying
+    # host-suffix,com must not survive compilation in any bundle, while
+    # host-suffix,cn in ChinaDomain must be preserved.
+    fake_cfg: dict[str, Any] = {
+        "domain_bundles": [
+            {
+                "name": "Proxy",
+                "policy": "proxy",
+                "sources": [{"id": "fake-proxy", "url": "fake://proxy", "format": "qx"}],
+            },
+            {
+                "name": "ChinaDomain",
+                "policy": "direct",
+                "sources": [{"id": "fake-cn", "url": "fake://cn", "format": "qx"}],
+            },
+        ],
+        "ip_bundles": [],
+    }
+    fake_cache = {
+        "fake://proxy": "host-suffix, com, proxy\nhost-suffix, example.com, proxy\n",
+        "fake://cn": "host-suffix, cn, direct\nhost-suffix, hk, direct\n",
+    }
+    fake_compiled, _, _, _ = compile_bundles(fake_cfg, fake_cache)
+    if ("host-suffix", "com") in fake_compiled.get("Proxy", []):
+        failures.append("BARE-TLD FAIL: synthetic host-suffix,com survived in Proxy")
+    if ("host-suffix", "hk") in fake_compiled.get("ChinaDomain", []):
+        failures.append("BARE-TLD FAIL: synthetic host-suffix,hk survived in ChinaDomain")
+    if ("host-suffix", "cn") not in fake_compiled.get("ChinaDomain", []):
+        failures.append("BARE-TLD FAIL: synthetic host-suffix,cn missing from ChinaDomain")
+
     domain_order = [b["name"] for b in cfg["domain_bundles"]]
     ip_order = [b["name"] for b in cfg["ip_bundles"]]
 
