@@ -30,6 +30,14 @@
     ["host-suffix", "dns.weixin.qq.com"],
     ["host-suffix", "dns.weixin.qq.com.cn"],
     ["host-suffix", "aedns.weixin.qq.com"],
+    ["host-suffix", "id6.me"],
+    ["host-suffix", "hmrz.wo.cn"],
+    ["host-suffix", "auth.wosms.cn"],
+    ["host", "crl.microsoft.com"],
+    ["host", "grs.hicloud.com"],
+    ["host-suffix", "push.heytapmobile.com"],
+    ["host-suffix", "icitymobile.mobi"],
+    ["host", "connect.g.cn"],
     ["host-suffix", "bilivideo.com"],
     ["host-suffix", "bilivideo.cn"],
     ["host-suffix", "umiwi.com"],
@@ -46,6 +54,12 @@
   ],
   "curated_google_unbreak": [
     ["host-suffix", "blog.google"],
+    ["host-suffix", "dns.google"],
+    ["host-suffix", "store.google"],
+    ["host-suffix", "about.google"],
+    ["host-suffix", "safety.google"],
+    ["host-suffix", "goo.gle"],
+    ["host-suffix", "forms.gle"],
     ["host", "mtalk.google.com"],
     ["host", "alt1-mtalk.google.com"],
     ["host", "alt2-mtalk.google.com"],
@@ -78,6 +92,7 @@
     "google.com",
     "youtube.com",
     "googlevideo.com",
+    "gvt2.com",
     "ytimg.com",
     "ggpht.com",
     "apple.com",
@@ -351,7 +366,8 @@
         {
           "id": "virgil-asn-cn",
           "url": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list",
-          "format": "asn"
+          "format": "asn",
+          "asn_exclude": ["132203"]
         }
       ]
     }

@@ -9,6 +9,16 @@ on:
     paths:
       - 'config/**'
       - 'scripts/**'
+      - 'LICENSE'
+      - 'UPSTREAM_LICENSES.md'
+      - '.github/workflows/build-rules.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'config/**'
+      - 'scripts/**'
+      - 'LICENSE'
+      - 'UPSTREAM_LICENSES.md'
       - '.github/workflows/build-rules.yml'
   workflow_dispatch:
     inputs:
@@ -22,45 +32,69 @@ permissions:
   contents: write
 
 concurrency:
-  group: build-qx-rules
+  group: build-qx-rules-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     name: Compile, Verify & Publish QX Rules
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
-      - name: Checkout main (compiler source)
-        uses: actions/checkout@v4
+      - name: Checkout compiler source
+        uses: actions/checkout@v7
         with:
-          ref: main
           path: src
+          persist-credentials: false
 
-      - name: Checkout previous release branch (if exists)
-        continue-on-error: true
-        uses: actions/checkout@v4
+      - name: Check whether previous release branch exists
+        id: check_release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          git ls-remote --exit-code --heads "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" release >/dev/null 2>&1
+          RC=$?
+          set -e
+          if [ "$RC" -eq 0 ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif [ "$RC" -eq 2 ]; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::git ls-remote failed with exit code $RC (aborting to avoid bypassing circuit breakers)"
+            exit "$RC"
+          fi
+
+      - name: Checkout previous release branch (required when release exists)
+        if: steps.check_release.outputs.exists == 'true'
+        uses: actions/checkout@v7
         with:
           ref: release
           path: prev_release
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
       - name: Compile, Deduplicate, Resolve Conflicts & Run Golden Tests
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_RELEASE: ${{ inputs.force_release }}
         run: |
           FORCE_FLAG=""
-          if [ "${{ inputs.force_release }}" = "true" ]; then
+          if [ "$FORCE_RELEASE" = "true" ]; then
             FORCE_FLAG="--force"
           fi
           PREV_ARG=""
           if [ -f prev_release/manifest.json ]; then
             PREV_ARG="--prev-dir prev_release"
+          elif [ "${{ steps.check_release.outputs.exists }}" = "true" ]; then
+            echo "::error::release branch exists but prev_release/manifest.json is missing"
+            exit 1
           fi
           python3 src/scripts/compile.py $PREV_ARG --out-dir out_release --summary-md summary.md $FORCE_FLAG
 
@@ -68,20 +102,31 @@ jobs:
         if: always() && hashFiles('summary.md') != ''
         run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publish updated bundles to release branch
+      - name: Check effective changes (rules + license docs)
+        if: github.event_name != 'pull_request'
+        id: check
         run: |
           python3 - <<'PY'
           import json, os, pathlib
           m = json.loads(pathlib.Path("out_release/manifest.json").read_text(encoding="utf-8"))
-          changed = m.get("changed_files", [])
+          changed = list(m.get("changed_files", []))
+          prev_dir = pathlib.Path("prev_release")
+          src_dir = pathlib.Path("src")
+          for doc in ("LICENSE", "UPSTREAM_LICENSES.md"):
+              src_fp = src_dir / doc
+              prev_fp = prev_dir / doc
+              if src_fp.exists() and (not prev_fp.exists() or src_fp.read_bytes() != prev_fp.read_bytes()):
+                  changed.append(doc)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"has_changes={'true' if changed else 'false'}\n")
               fh.write(f"changed_list={', '.join(changed)}\n")
           PY
-        id: check
 
       - name: Commit and push to release branch
-        if: steps.check.outputs.has_changes == 'true'
+        if: github.event_name != 'pull_request' && steps.check.outputs.has_changes == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHANGED_LIST: ${{ steps.check.outputs.changed_list }}
         run: |
           cp src/LICENSE out_release/LICENSE
           cp src/UPSTREAM_LICENSES.md out_release/UPSTREAM_LICENSES.md
@@ -104,7 +149,5 @@ jobs:
             echo "No effective changes to publish."
             exit 0
           fi
-          git commit -m "chore(release): update rules [${{ steps.check.outputs.changed_list }}]"
+          git commit -m "chore(release): update rules [${CHANGED_LIST}]"
           git push origin release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

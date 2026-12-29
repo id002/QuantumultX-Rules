@@ -46,6 +46,25 @@ RESERVED_LOCAL_TLDS = frozenset({"local", "localhost", "localdomain", "arpa", "i
 # (WeChat qpic/qlogo direct). Any other bare TLD in any bundle is dropped.
 ALLOWED_BARE_TLDS = frozenset({"cn"})
 ALLOWED_BARE_TLD_BUNDLE = "ChinaDomain"
+EXPECTED_CLASH_KEYS = frozenset(
+    {
+        "DirectFix",
+        "AI",
+        "Reject",
+        "RejectKeyword",
+        "Google",
+        "Apple",
+        "Streaming",
+        "Proxy",
+        "ChinaDomain",
+        "RejectIP",
+        "AIIP",
+        "TelegramIP",
+        "ChinaIP",
+        "ChinaASN",
+    }
+)
+KEYWORD_RE = re.compile(r"^[a-z0-9._-]+$")
 UPDATED_RE = re.compile(r"^#\s*Updated:\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+[+-]\d{2}:\d{2}$")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
@@ -103,6 +122,16 @@ def is_valid_domain(dom: str, allow_tld: bool = False) -> bool:
     return False
 
 
+def is_valid_keyword(kw: str) -> bool:
+    if not kw or len(kw) < 3 or len(kw) > 128:
+        return False
+    if not KEYWORD_RE.match(kw):
+        return False
+    if sum(1 for c in kw if c.isalnum()) < 2:
+        return False
+    return True
+
+
 def parse_cidr(raw: str) -> tuple[str, str] | None:
     try:
         net = ipaddress.ip_network(raw.strip(), strict=False)
@@ -120,7 +149,13 @@ def parse_source_entries(
 ) -> tuple[list[tuple[str, str]], dict[str, int]]:
     """Return normalized (rtype, value) entries matching want_kind ('domain' or 'ip')."""
     entries: list[tuple[str, str]] = []
-    stats = {"parsed": 0, "skipped_other_kind": 0, "skipped_invalid": 0, "skipped_policy": 0}
+    stats = {
+        "parsed": 0,
+        "skipped_other_kind": 0,
+        "skipped_invalid": 0,
+        "skipped_policy": 0,
+        "skipped_excluded_asn": 0,
+    }
 
     if "builtin" in src:
         for rtype, val in cfg[src["builtin"]]:
@@ -134,6 +169,7 @@ def parse_source_entries(
     raw_text = fetch_text(src["url"], cache)
     fmt = src["format"]
     only_policies = {p.lower() for p in src.get("only_policies", [])}
+    asn_exclude = {str(a).strip() for a in src.get("asn_exclude", [])}
 
     for raw_line in raw_text.splitlines():
         line = raw_line.strip()
@@ -231,10 +267,16 @@ def parse_source_entries(
             if rt == "host-suffix" and not is_valid_domain(val, allow_tld=True):
                 stats["skipped_invalid"] += 1
                 continue
+            if rt == "host-keyword" and not is_valid_keyword(val):
+                stats["skipped_invalid"] += 1
+                continue
             if want_kind != "domain":
                 stats["skipped_other_kind"] += 1
                 continue
         elif rt in IP_TYPES:
+            if rt == "ip-asn" and val in asn_exclude:
+                stats["skipped_excluded_asn"] += 1
+                continue
             if want_kind != "ip":
                 stats["skipped_other_kind"] += 1
                 continue
@@ -290,15 +332,27 @@ def compile_bundles(
 
         # Optional deferred-to-later domain set (e.g. Microsoft regular domains deferred from geolocation-!cn to ChinaDomain)
         deferred_keys: set[tuple[str, str]] = set()
+        deferred_suffixes: set[str] = set()
         for dsrc in b.get("defer_source_to_later", []):
             d_ents, _ = parse_source_entries(dsrc, cfg, cache, want_kind="domain")
             deferred_keys.update(d_ents)
+            for drt, dval in d_ents:
+                if drt == "host-suffix":
+                    deferred_suffixes.add(dval)
 
         for src in b["sources"]:
             ents, st = parse_source_entries(src, cfg, cache, want_kind="domain")
-            if src.get("apply_defer") and deferred_keys:
+            if src.get("apply_defer") and (deferred_keys or deferred_suffixes):
                 before_n = len(ents)
-                ents = [e for e in ents if e not in deferred_keys]
+                ents = [
+                    e
+                    for e in ents
+                    if e not in deferred_keys
+                    and not (
+                        e[0] in ("host", "host-suffix")
+                        and domain_covered_by_suffixes(e[1], deferred_suffixes) is not None
+                    )
+                ]
                 st["deferred_to_later"] = before_n - len(ents)
             source_stats[name][src["id"]] = st
             raw_entries.extend(ents)
@@ -365,6 +419,15 @@ def compile_bundles(
                     # Drop exact matches or subdomains already fully covered by higher-priority DirectFix/AI
                     if val in protected_exact_hosts or domain_covered_by_suffixes(val, protected_suffixes):
                         removed_protected += 1
+                        continue
+                elif rt == "host-keyword":
+                    all_protected = never_block_domains | protected_exact_hosts | protected_suffixes
+                    shadowed_kw = next((pd for pd in all_protected if val in pd), None)
+                    if shadowed_kw is not None:
+                        removed_protected += 1
+                        conflict_log.append(
+                            f"[DROP-KEYWORD-SHADOW] Reject dropped host-keyword,{val} -> would shadow protected {shadowed_kw}"
+                        )
                         continue
 
             kept.append(key)
@@ -534,6 +597,48 @@ def run_golden_tests(
     if ("host-suffix", "cn") not in fake_compiled.get("ChinaDomain", []):
         failures.append("BARE-TLD FAIL: synthetic host-suffix,cn missing from ChinaDomain")
 
+    # Synthetic compile-layer regression test for host-keyword validation and Reject shadow protection
+    fake_kw_cfg: dict[str, Any] = {
+        "reject_never_block_domains": ["google.com", "apple.com"],
+        "domain_bundles": [
+            {
+                "name": "DirectFix",
+                "policy": "direct",
+                "sources": [{"id": "fake-df", "url": "fake://df", "format": "qx"}],
+            },
+            {
+                "name": "Reject",
+                "policy": "reject",
+                "sources": [{"id": "fake-rej", "url": "fake://rej", "format": "qx"}],
+            },
+        ],
+        "ip_bundles": [],
+    }
+    fake_kw_cache = {
+        "fake://df": "host, id6.me, direct\n",
+        "fake://rej": (
+            "host-keyword, google, reject\n"
+            "host-keyword, id6, reject\n"
+            "host-keyword, ab, reject\n"
+            "host-keyword, ..., reject\n"
+            "host-keyword, adtracktest, reject\n"
+        ),
+    }
+    fake_kw_compiled, _, _, _ = compile_bundles(fake_kw_cfg, fake_kw_cache)
+    fake_rej_rules = fake_kw_compiled.get("Reject", [])
+    for bad_kw in ("google", "id6", "ab", "..."):
+        if ("host-keyword", bad_kw) in fake_rej_rules:
+            failures.append(f"KEYWORD-GUARD FAIL: synthetic host-keyword,{bad_kw} survived in Reject")
+    if ("host-keyword", "adtracktest") not in fake_rej_rules:
+        failures.append("KEYWORD-GUARD FAIL: valid synthetic host-keyword,adtracktest missing from Reject")
+
+    # Invariant: ChinaIP must end with geoip,cn and exclude Tencent Cloud International AS132203
+    china_ip_rules = compiled.get("ChinaIP", [])
+    if not china_ip_rules or china_ip_rules[-1] != ("geoip", "cn"):
+        failures.append("CHINA-IP FAIL: ChinaIP bundle does not end with ('geoip', 'cn')")
+    if ("ip-asn", "132203") in china_ip_rules:
+        failures.append("CHINA-ASN FAIL: Tencent Cloud International AS132203 survived in ChinaIP")
+
     domain_order = [b["name"] for b in cfg["domain_bundles"]]
     ip_order = [b["name"] for b in cfg["ip_bundles"]]
 
@@ -600,11 +705,26 @@ def check_circuit_breakers(
     errors: list[str] = []
     all_bundles = cfg["domain_bundles"] + cfg["ip_bundles"]
 
-    # Purity assertion: domain bundles must have ZERO IP rules
+    # Purity & Mihomo 14-provider contract assertions
     for b in cfg["domain_bundles"]:
         bad_ip = [r for r in compiled[b["name"]] if r[0] in IP_TYPES]
         if bad_ip:
             errors.append(f"PURITY FAIL: domain bundle {b['name']} contains IP rules: {bad_ip[:3]}")
+        if b["name"] != "Reject":
+            bad_kw = [r for r in compiled[b["name"]] if r[0] == "host-keyword"]
+            if bad_kw:
+                errors.append(
+                    f"CONTRACT FAIL: domain bundle {b['name']} contains host-keyword {bad_kw[:3]} "
+                    "(Mihomo 14-provider contract only binds RejectKeyword; use host/host-suffix or update build-clash.py)"
+                )
+    for b in cfg["ip_bundles"]:
+        if b["name"] != "ChinaIP":
+            bad_asn = [r for r in compiled[b["name"]] if r[0] == "ip-asn"]
+            if bad_asn:
+                errors.append(
+                    f"CONTRACT FAIL: IP bundle {b['name']} contains ip-asn {bad_asn[:3]} "
+                    "(Mihomo 14-provider contract only binds ChinaASN)"
+                )
 
     # Minimum thresholds & delta ratio against previous release
     prev_counts = (prev_manifest or {}).get("bundles", {})
@@ -752,6 +872,12 @@ def write_clash_outputs(
             asn_key = "ChinaASN" if name == "ChinaIP" else f"{name}ASN"
             emit(asn_key, f"{asn_key}.list", "classical", asn_lines)
 
+    actual_keys = set(clash_manifest.keys())
+    if actual_keys != EXPECTED_CLASH_KEYS:
+        raise RuntimeError(
+            f"Mihomo 14-provider contract mismatch: expected {sorted(EXPECTED_CLASH_KEYS)}, got {sorted(actual_keys)}"
+        )
+
     return clash_manifest
 
 
@@ -892,6 +1018,11 @@ def main() -> int:
     parser.add_argument("--summary-md", default="", help="Optional path to write Markdown job summary")
     parser.add_argument("--force", action="store_true", help="Override percentage delta circuit breakers")
     parser.add_argument("--skip-health", action="store_true", help="Skip GitHub API upstream health check")
+    parser.add_argument(
+        "--local-personal-dir",
+        default="",
+        help="Optional local rules/ directory to override id002/QuantumultX/main/rules/* during pre-push dry-run tests",
+    )
     args = parser.parse_args()
 
     cfg = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
@@ -905,6 +1036,14 @@ def main() -> int:
 
     print(f"[1/5] Fetching and compiling sources at {now_ts} ...")
     cache: dict[str, str] = {}
+    if args.local_personal_dir:
+        pdir = Path(args.local_personal_dir)
+        for fname in ("Direct.list", "AI.list", "Reject.list", "Proxy.list"):
+            fp = pdir / fname
+            if fp.exists():
+                cache[f"https://raw.githubusercontent.com/id002/QuantumultX/main/rules/{fname}"] = fp.read_text(
+                    encoding="utf-8-sig"
+                )
     compiled, bundle_policy, conflict_log, source_stats = compile_bundles(cfg, cache)
 
     print("[2/5] Running golden sequential-match assertions ...")
