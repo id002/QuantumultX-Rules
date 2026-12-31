@@ -1,4 +1,4 @@
-# Updated: 2026-12-29 12:31:05 +08:00
+# Updated: 2026-12-31 09:01:51 +08:00
 host, accountscenter.meta.com, AI
 host, ai.meta.com, AI
 host, aicode.clients.google.com, AI
@@ -184,6 +184,7 @@ host-suffix, gemma.ai, AI
 host-suffix, generativeai.google, AI
 host-suffix, generativelanguage.googleapis.com, AI
 host-suffix, githubcopilot.com, AI
+host-suffix, google.ai, AI
 host-suffix, grazie.ai, AI
 host-suffix, grazie.aws.intellij.net, AI
 host-suffix, grok.com, AI

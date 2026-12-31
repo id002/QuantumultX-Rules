@@ -1,4 +1,4 @@
-# Updated: 2026-12-29 12:31:05 +08:00
+# Updated: 2026-12-31 09:01:51 +08:00
 host, 1l-hit.mail.ru, PROXY
 host, 1l-hit.vkplay.ru, PROXY
 host, 1password.drift.click, PROXY
@@ -191,6 +191,7 @@ host, stats.dev.telega.info, PROXY
 host, stats.rustore.ru, PROXY
 host, stats.telega.info, PROXY
 host, stats.vk-portal.net, PROXY
+host, stats.wordpress.com, PROXY
 host, stdtime.gov.hk, PROXY
 host, straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com, PROXY
 host, supercell.helpshift.com, PROXY
@@ -2560,7 +2561,6 @@ host-suffix, azbukainterneta.ru, PROXY
 host-suffix, aziani.com, PROXY
 host-suffix, azirevpn.com, PROXY
 host-suffix, aznude.com, PROXY
-host-suffix, azurecr.io, PROXY
 host-suffix, b-cdn.net, PROXY
 host-suffix, b-eroland.net, PROXY
 host-suffix, b-ok.africa, PROXY
@@ -9010,7 +9010,6 @@ host-suffix, goodsrv.de, PROXY
 host-suffix, goofind.com, PROXY
 host-suffix, google.ac, PROXY
 host-suffix, google.af, PROXY
-host-suffix, google.ai, PROXY
 host-suffix, google.com.nf, PROXY
 host-suffix, google.eu, PROXY
 host-suffix, google.gp, PROXY
@@ -14084,6 +14083,7 @@ host-suffix, namethatporn.com, PROXY
 host-suffix, namethatpornad.com, PROXY
 host-suffix, namu.wiki, PROXY
 host-suffix, nan-net.com, PROXY
+host-suffix, nano.org, PROXY
 host-suffix, nanopool.org, PROXY
 host-suffix, nantobank.co.jp, PROXY
 host-suffix, nanyang.com, PROXY
@@ -18967,6 +18967,7 @@ host-suffix, stargazer-games.com, PROXY
 host-suffix, stark-verlag.ch, PROXY
 host-suffix, starlink.com, PROXY
 host-suffix, starp2p.com, PROXY
+host-suffix, starrails.com, PROXY
 host-suffix, starship-ent.com, PROXY
 host-suffix, starsze.icu, PROXY
 host-suffix, start.ru, PROXY
@@ -20724,6 +20725,7 @@ host-suffix, usno.navy.mil, PROXY
 host-suffix, ustibetcommittee.org, PROXY
 host-suffix, ustream.tv, PROXY
 host-suffix, utdstc.com, PROXY
+host-suffix, utopia.cool, PROXY
 host-suffix, utopianpal.com, PROXY
 host-suffix, uug22.com, PROXY
 host-suffix, uug23.com, PROXY
@@ -21411,6 +21413,7 @@ host-suffix, vmwsalesrewards.com, PROXY
 host-suffix, vmwservices.com, PROXY
 host-suffix, vmwxw.com, PROXY
 host-suffix, vnanchoi.ca, PROXY
+host-suffix, vneshtbank.ru, PROXY
 host-suffix, vnet.link, PROXY
 host-suffix, vnware.net, PROXY
 host-suffix, voa.gov, PROXY

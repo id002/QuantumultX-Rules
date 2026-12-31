@@ -1,4 +1,4 @@
-# Updated: 2026-12-29 12:31:05 +08:00
+# Updated: 2026-12-31 09:01:51 +08:00
 host, 1500020991.vodplayer.wxamedia.com, reject
 host, 1500022744.vodplayer.wxamedia.com, reject
 host, 1500026601.vodplayer.wxamedia.com, reject
@@ -280,6 +280,7 @@ host, bianxian.com, reject
 host, bid.shanghailingye.cn, reject
 host, bj-td-menta-01-callback.advlion.com, reject
 host, bj.ad.track.66mobi.com, reject
+host, bjuser.jpush.cn, reject
 host, books-analytics-events.apple.com, reject
 host, boost-cmp.hismarttv.com, reject
 host, bootpreload.uve.weibo.com, reject
@@ -316,6 +317,8 @@ host, cdn.hpplay.com.cn, reject
 host, cdn.iads.unitychina.cn, reject
 host, cdn.liftoff-creatives.io, reject
 host, cdn.ynuf.aliapp.org, reject
+host, ce3e75d5-ipv6.jpush.cn, reject
+host, ce3e75d5.jpush.cn, reject
 host, cfg.imtt.qq.com, reject
 host, chat1.jd.com, reject
 host, cheka.biz.weibo.com, reject
@@ -342,6 +345,7 @@ host, commercial.shouji.360.cn, reject
 host, conf.hpplay.cn, reject
 host, config.chsmarttv.com, reject
 host, config.inmobi.com, reject
+host, config.jpush.cn, reject
 host, config.unityads.unity3d.com, reject
 host, cpc-service-square.aiclk.com, reject
 host, cpro.baidustatic.com, reject
@@ -471,6 +475,7 @@ host, ifacelog.iqiyi.com, reject
 host, ifs.tanx.com, reject
 host, ii.gdt.qq.com, reject
 host, im-x.jd.com, reject
+host, im64.jpush.cn, reject
 host, image-ad.sm.cn, reject
 host, image.hpplay.cn, reject
 host, images.outbrainimg.com, reject
@@ -494,9 +499,7 @@ host, irc.qubiankeji.com, reject
 host, ixav-cse.avlyun.com, reject
 host, iyfbodn.com, reject
 host, janapi.jd.com, reject
-host, jiguang.cn, reject
 host, jp.ad.gameley.com, reject
-host, jpush.cn, reject
 host, jpush.html5.qq.com, reject
 host, jpush.io, reject
 host, jswebcollects.kugou.com, reject
@@ -725,6 +728,7 @@ host, rt.applvn.com, reject
 host, rtb.adxsenmeng.com, reject
 host, rtb.voiceads.cn, reject
 host, s.amazon-adsystem.com, reject
+host, s.jpush.cn, reject
 host, s1.cdn-sg.advlion.com, reject
 host, s8t.teads.tv, reject
 host, saad.ms.zhangyue.net, reject
@@ -787,6 +791,7 @@ host, shihuo-new.log.shihuocdn.cn, reject
 host, shihuo.log.shihuocdn.cn, reject
 host, shouji.sogou.com, reject
 host, sigmob.com, reject
+host, sis-ipv6.jpush.cn, reject
 host, skdisplay.jd.com, reject
 host, sl.hpplay.cn, reject
 host, slb-p2p.vcloud.ks-live.com, reject
@@ -798,6 +803,8 @@ host, sngmta.qq.com, reject
 host, snowflake.qq.com, reject
 host, soup.v.qq.com, reject
 host, ssapi.anythinktech.com, reject
+host, ssp-sdk-api.jiguang.cn, reject
+host, ssp-sdk-status.jiguang.cn, reject
 host, ssp.cloooud.com, reject
 host, staging-notify.sec.miui.com, reject
 host, stat.dongqiudi.com, reject
@@ -807,6 +814,8 @@ host, static.ads-twitter.com, reject
 host, static.fancyapi.com, reject
 host, statichf.shihuocdn.cn, reject
 host, statics.woozooo.com, reject
+host, stats-ipv6.jpush.cn, reject
+host, stats.jpush.cn, reject
 host, stats.wp.com, reject
 host, stg-data.ads.heytapmobi.com, reject
 host, stun.hitv.com, reject
@@ -883,6 +892,7 @@ host, tracker.gitee.com, reject
 host, tracking-adnet.vivo.com.cn, reject
 host, tracking.miui.com, reject
 host, tracking.rus.miui.com, reject
+host, tsis.jpush.cn, reject
 host, tstatic.66mobi.com, reject
 host, tuiguang.meitu.com, reject
 host, tvapp.hpplay.cn, reject
@@ -917,6 +927,7 @@ host, update0.aiclk.com, reject
 host, upgrade-update.hismarttv.com, reject
 host, uranus.jd.com, reject
 host, us.l.qq.com, reject
+host, user.jpush.cn, reject
 host, usr-api.aiclk.com, reject
 host, utoken.umeng.com, reject
 host, v.110route.cn, reject

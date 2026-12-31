@@ -1,4 +1,4 @@
-# Updated: 2026-12-29 11:47:38 +08:00
+# Updated: 2026-12-31 09:01:51 +08:00
 account-cn.alibabacloud.com
 api.alibabacloud.com
 api.blipsandchitz.me
@@ -16,7 +16,6 @@ cn.windowssearch.com
 collaborate.download.prss.microsoft.com
 collaborateppe.download.prss.microsoft.com
 ctldl.windowsupdate.com
-dc.applicationinsights.azure.com
 dc.services.visualstudio.com
 developer.microsoft.com
 download.microsoft.com
@@ -33,7 +32,6 @@ itacademyuat.download.prss.microsoft.com
 izattime.qcomgeo2.com
 lex.download.prss.microsoft.com
 lexuat.download.prss.microsoft.com
-live.applicationinsights.azure.com
 log3-applog-hl.fqnovel.com
 log3-applog.fqnovel.com
 log5-applog-hl.fqnovel.com
@@ -10414,6 +10412,10 @@ xtratime.qcomgeo2.com
 +.allrace.com
 +.allred.vip
 +.allsafeip.com
++.allsaints.group
++.allsaints.site
++.allsaints.tv
++.allsaintsm.com
 +.allsaintsmusic.com
 +.allschool.com
 +.allschoolcdn.com
@@ -11271,6 +11273,7 @@ xtratime.qcomgeo2.com
 +.appletuan.com
 +.applex.net
 +.applezhang.com
++.applicationinsights.azure.com
 +.applicationinsights.io
 +.applicationinsights.net
 +.applogcdn.com
@@ -11658,6 +11661,9 @@ xtratime.qcomgeo2.com
 +.aso114.com
 +.aso120.com
 +.asoasm.com
++.asofme.com
++.asofone.com
++.asofone.xyz
 +.asosde.com
 +.asosoaiid.com
 +.asp.net
@@ -12338,6 +12344,7 @@ xtratime.qcomgeo2.com
 +.azurecosmosdb.net
 +.azurecr-test.cn
 +.azurecr.cn
++.azurecr.io
 +.azuredatabricks.net
 +.azuredevopslaunch.com
 +.azuredigitaltwin.com
@@ -12610,6 +12617,7 @@ xtratime.qcomgeo2.com
 +.baiduxiaodai.com
 +.baiduxiaoshuo.com
 +.baiduyangguang.org
++.baiduyijian.com
 +.baiduyun.com
 +.baiduyun.wiki
 +.baiduyuncdn.com
@@ -17963,6 +17971,7 @@ xtratime.qcomgeo2.com
 +.cddscj.com
 +.cddsgk.com
 +.cddwlkj.com
++.cddyjy.com
 +.cdeaa.com
 +.cdedu.com
 +.cdeledu.com
@@ -18698,6 +18707,7 @@ xtratime.qcomgeo2.com
 +.cgris.net
 +.cgrpark.com
 +.cgrzzl.com
++.cgsan.com
 +.cgsec.com
 +.cgsfusion.com
 +.cgsoft.net
@@ -25102,6 +25112,7 @@ xtratime.qcomgeo2.com
 +.cys.world
 +.cysq.com
 +.cystool.com
++.cysuo.com
 +.cyswkj.com
 +.cyswxa.com
 +.cysy-cn.com
@@ -28256,6 +28267,7 @@ xtratime.qcomgeo2.com
 +.doubanio.com
 +.doubao-dev.com
 +.doubao.com
++.doubao.link
 +.doubaoapps.com
 +.doubaocdn.com
 +.doubaozhidao.com
@@ -48478,7 +48490,6 @@ xtratime.qcomgeo2.com
 +.in-tencentclb.com
 +.in-tencentclb.net
 +.in-tencentclb.work
-+.in.applicationinsights.azure.com
 +.in001.com
 +.in66.com
 +.in800.com
@@ -48750,6 +48761,7 @@ xtratime.qcomgeo2.com
 +.insxz.com
 +.insytone.com
 +.int-agri.com
++.int-azure-api.net
 +.int2018.com
 +.int800.com
 +.intaek.com
@@ -54865,6 +54877,7 @@ xtratime.qcomgeo2.com
 +.kdclub.net
 +.kdcnu.com
 +.kdf.ink
++.kdgalaxy.com
 +.kdgcsoft.com
 +.kdhaf.com
 +.kdhj-edu.net
@@ -71464,6 +71477,7 @@ xtratime.qcomgeo2.com
 +.qianwanku.com
 +.qianwen.com
 +.qianwenai.com
++.qianwenaiapi.com
 +.qianxiangbank.com
 +.qianxibj.net
 +.qianximiye.com
@@ -81414,7 +81428,6 @@ xtratime.qcomgeo2.com
 +.starpainters.net
 +.starpiao.com
 +.starplaylet.com
-+.starrails.com
 +.starrevs.com
 +.starrockinvest.com
 +.starrtc.com
@@ -84808,6 +84821,7 @@ xtratime.qcomgeo2.com
 +.tencentcloudipv6.com
 +.tencentcloudlab.com
 +.tencentcloudlive.com
++.tencentcloudmaas.com
 +.tencentcloudmarket.com
 +.tencentcloudmq.com
 +.tencentcloudns.com
@@ -92430,6 +92444,7 @@ xtratime.qcomgeo2.com
 +.windmsn.com
 +.windoor168.com
 +.windows-int.net
++.windows-ppe.net
 +.windows.com
 +.windows.net
 +.windows.nl
