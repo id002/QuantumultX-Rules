@@ -1,4 +1,4 @@
-# Updated: 2026-12-31 09:01:51 +08:00
+# Updated: 2027-01-01 09:23:05 +08:00
 host, accountscenter.meta.com, AI
 host, ai.meta.com, AI
 host, aicode.clients.google.com, AI
@@ -293,6 +293,7 @@ host-suffix, v0.dev, AI
 host-suffix, vibes.ai, AI
 host-suffix, windsurf.build, AI
 host-suffix, windsurf.com, AI
+host-suffix, workbuddy.ai, AI
 host-suffix, x.ai, AI
 host-suffix, youmind.ai, AI
 host-suffix, youmind.com, AI

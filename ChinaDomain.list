@@ -1,4 +1,4 @@
-# Updated: 2026-12-31 09:01:51 +08:00
+# Updated: 2027-01-01 09:23:05 +08:00
 host, account-cn.alibabacloud.com, direct
 host, api.alibabacloud.com, direct
 host, api.blipsandchitz.me, direct
@@ -93121,7 +93121,6 @@ host-suffix, wordscan.net, direct
 host-suffix, wordscheck.com, direct
 host-suffix, wordstorming.com, direct
 host-suffix, wordsunny.com, direct
-host-suffix, workbuddy.ai, direct
 host-suffix, workbuddy.host, direct
 host-suffix, workbuddy.link, direct
 host-suffix, workec.com, direct

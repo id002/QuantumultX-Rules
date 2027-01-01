@@ -1,4 +1,4 @@
-# Updated: 2026-12-29 12:31:05 +08:00
+# Updated: 2027-01-01 09:23:05 +08:00
 host, 2mdn-cn.net, Google
 host, 2mdn.net, Google
 host, admob-cn.com, Google
@@ -550,6 +550,7 @@ host-suffix, googleearth.com, Google
 host-suffix, googlefiber.com, Google
 host-suffix, googlefiber.net, Google
 host-suffix, googlefinland.com, Google
+host-suffix, googlegroups.com, Google
 host-suffix, googlemail.com, Google
 host-suffix, googlemaps.com, Google
 host-suffix, googlepagecreator.com, Google

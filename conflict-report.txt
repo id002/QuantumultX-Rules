@@ -1,24 +1,24 @@
-# Conflict & Build Audit Report (2026-12-31 09:01:51 +08:00)
-# Changed rule files: AI.list, Reject.list, Streaming.list, Proxy.list, ChinaDomain.list, clash/AI.list, clash/Reject.list, clash/Streaming.list, clash/Proxy.list, clash/ChinaDomain.list
+# Conflict & Build Audit Report (2027-01-01 09:23:05 +08:00)
+# Changed rule files: AI.list, Reject.list, Google.list, Streaming.list, Proxy.list, ChinaDomain.list, ChinaIP.list, clash/AI.list, clash/Reject.list, clash/Google.list, clash/Streaming.list, clash/Proxy.list, clash/ChinaDomain.list, clash/ChinaIP.list
 
 ## Bundle Summary
 - DirectFix.list     |      29 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
-- AI.list            |     298 rules |    9 KB | updated   | dup=74 higher=0 protected=0
-- Reject.list        |  108216 rules | 4232 KB | updated   | dup=14 higher=13 protected=23
-- Google.list        |     913 rules |   30 KB | unchanged | dup=198 higher=73 protected=14
+- AI.list            |     299 rules |    9 KB | updated   | dup=74 higher=0 protected=0
+- Reject.list        |  109633 rules | 4285 KB | updated   | dup=14 higher=13 protected=23
+- Google.list        |     914 rules |   30 KB | updated   | dup=198 higher=74 protected=14
 - Apple.list         |    1663 rules |   61 KB | unchanged | dup=0 higher=5 protected=1
-- Streaming.list     |     315 rules |   12 KB | updated   | dup=0 higher=3 protected=0
-- Proxy.list         |   23600 rules |  790 KB | updated   | dup=36 higher=2874 protected=65
-- ChinaDomain.list   |  107899 rules | 3541 KB | updated   | dup=72 higher=1373 protected=56
+- Streaming.list     |     312 rules |   12 KB | updated   | dup=0 higher=6 protected=0
+- Proxy.list         |   23606 rules |  790 KB | updated   | dup=36 higher=2875 protected=65
+- ChinaDomain.list   |  107898 rules | 3541 KB | updated   | dup=72 higher=1374 protected=56
 - RejectIP.list      |      13 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AIIP.list          |       2 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - TelegramIP.list    |      12 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
-- ChinaIP.list       |   10480 rules |  289 KB | unchanged | dup=0 higher=0 protected=0
+- ChinaIP.list       |   10483 rules |  289 KB | updated   | dup=0 higher=0 protected=0
 
 ## Upstream Health
 - id002/QuantumultX                  | Personal   | pushed=2026-12-29T04:30:46 | OK
-- MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-30T02:56:23 | OK
-- privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-29T02:00:59 | OK
+- MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-31T02:56:19 | OK
+- privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-31T23:47:43 | OK
 - TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-30T14:03:43 | OK
 - VirgilClyne/GetSomeFries           | GPL-3.0    | pushed=2026-11-12T12:32:13 | OK
 
@@ -46,6 +46,7 @@
 [DROP-EXACT] Google(Google) dropped host-suffix,2mdn.net -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,admob-cn.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,admob.com -> already owned by Reject(reject)
+[DROP-EXACT] Google(Google) dropped host-suffix,adsbygoogle.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,adsense.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,adsensecustomsearchads.com -> already owned by Reject(reject)
 [DROP-EXACT] Google(Google) dropped host-suffix,adsenseformobileapps.com -> already owned by Reject(reject)
@@ -131,6 +132,9 @@
 [DROP-EXACT] Apple(Apple) dropped host-suffix,iad.apple.com -> already owned by Reject(reject)
 [DROP-EXACT] Apple(Apple) dropped host-suffix,iadsdk.apple.com -> already owned by Reject(reject)
 [DROP-EXACT] Apple(Apple) dropped host-suffix,qwapi.com -> already owned by Reject(reject)
+[DROP-EXACT] Streaming(Streaming) dropped host-suffix,ads-api.tiktok.com -> already owned by Reject(reject)
+[DROP-EXACT] Streaming(Streaming) dropped host-suffix,ads-sg.tiktok.com -> already owned by Reject(reject)
+[DROP-EXACT] Streaming(Streaming) dropped host-suffix,ads.tiktok.com -> already owned by Reject(reject)
 [DROP-EXACT] Streaming(Streaming) dropped host-suffix,analytics-sg.tiktok.com -> already owned by Reject(reject)
 [DROP-EXACT] Streaming(Streaming) dropped host-suffix,analytics.tiktok.com -> already owned by Reject(reject)
 [DROP-EXACT] Streaming(Streaming) dropped host,adstudio-assets.scdn.co -> already owned by Reject(reject)
@@ -213,17 +217,18 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adobetag.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adobetarget.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads-api.duolingo.com -> already owned by Reject(reject)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads-api.tiktok.com -> already owned by Streaming(Streaming)
+[DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads-api.tiktok.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads-pixiv.net -> already owned by Reject(reject)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads-sg.tiktok.com -> already owned by Streaming(Streaming)
+[DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads-sg.tiktok.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads-twitter.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads.sber.ru -> already owned by Reject(reject)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads.tiktok.com -> already owned by Streaming(Streaming)
+[DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads.tiktok.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads.viqeo.tv -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads.yahoo.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads.yandex.ru -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,ads.youtube.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adsadvisor.io -> already owned by Reject(reject)
+[DROP-EXACT] Proxy(PROXY) dropped host-suffix,adsbygoogle.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adsense.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adsensecustomsearchads.com -> already owned by Reject(reject)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,adsenseformobileapps.com -> already owned by Reject(reject)
@@ -318,8 +323,3 @@
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-imac.com -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-inc.net -> already owned by Apple(Apple)
 [DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-livephotoskit.com -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-mapkit.com -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-online.com -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-pay.com -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-pay.rs -> already owned by Apple(Apple)
-[DROP-EXACT] Proxy(PROXY) dropped host-suffix,apple-pay.wang -> already owned by Apple(Apple)

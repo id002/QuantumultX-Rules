@@ -1,4 +1,4 @@
-# Updated: 2026-12-31 09:01:51 +08:00
+# Updated: 2027-01-01 09:23:05 +08:00
 host, adeventtracker.spotify.com, Streaming
 host, audio-ak-spotify-com.akamaized.net, Streaming
 host, audio4-ak-spotify-com.akamaized.net, Streaming
@@ -26,9 +26,6 @@ host-suffix, 20thcenturystudios.jp, Streaming
 host-suffix, abc-studios.com, Streaming
 host-suffix, abc.com, Streaming
 host-suffix, abcnews.com, Streaming
-host-suffix, ads-api.tiktok.com, Streaming
-host-suffix, ads-sg.tiktok.com, Streaming
-host-suffix, ads.tiktok.com, Streaming
 host-suffix, adventuresbydisney.com, Streaming
 host-suffix, babble.com, Streaming
 host-suffix, babyzone.com, Streaming
