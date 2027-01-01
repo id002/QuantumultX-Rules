@@ -1,4 +1,4 @@
-# Updated: 2027-01-01 09:23:05 +08:00
+# Updated: 2027-01-01 12:03:55 +08:00
 host, 1500020991.vodplayer.wxamedia.com, reject
 host, 1500022744.vodplayer.wxamedia.com, reject
 host, 1500026601.vodplayer.wxamedia.com, reject
@@ -53679,6 +53679,7 @@ host-suffix, livenswhacked.com, reject
 host-suffix, livep.l.aiseet.atianqi.com, reject
 host-suffix, livep.l.ott.video.qq.com, reject
 host-suffix, livep.l.qq.com, reject
+host-suffix, livep2.l.qq.com, reject
 host-suffix, liveprivates.com, reject
 host-suffix, livepromotools.com, reject
 host-suffix, livercasque.com, reject
@@ -62011,6 +62012,7 @@ host-suffix, monitor.agenedia.com, reject
 host-suffix, monitor.channel4.com, reject
 host-suffix, monitor.ebay.com, reject
 host-suffix, monitor.fraudblocker.com, reject
+host-suffix, monitor.l.qq.com, reject
 host-suffix, monitor.music.qq.com, reject
 host-suffix, monitor.qq.com, reject
 host-suffix, monitor.tapper.ai, reject

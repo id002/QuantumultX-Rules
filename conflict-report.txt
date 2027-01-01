@@ -1,23 +1,23 @@
-# Conflict & Build Audit Report (2027-01-01 09:23:05 +08:00)
-# Changed rule files: AI.list, Reject.list, Google.list, Streaming.list, Proxy.list, ChinaDomain.list, ChinaIP.list, clash/AI.list, clash/Reject.list, clash/Google.list, clash/Streaming.list, clash/Proxy.list, clash/ChinaDomain.list, clash/ChinaIP.list
+# Conflict & Build Audit Report (2027-01-01 12:03:55 +08:00)
+# Changed rule files: Reject.list, ChinaDomain.list, clash/Reject.list, clash/ChinaDomain.list
 
 ## Bundle Summary
 - DirectFix.list     |      29 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
-- AI.list            |     299 rules |    9 KB | updated   | dup=74 higher=0 protected=0
-- Reject.list        |  109633 rules | 4285 KB | updated   | dup=14 higher=13 protected=23
-- Google.list        |     914 rules |   30 KB | updated   | dup=198 higher=74 protected=14
+- AI.list            |     299 rules |    9 KB | unchanged | dup=74 higher=0 protected=0
+- Reject.list        |  109635 rules | 4285 KB | updated   | dup=14 higher=13 protected=23
+- Google.list        |     914 rules |   30 KB | unchanged | dup=198 higher=74 protected=14
 - Apple.list         |    1663 rules |   61 KB | unchanged | dup=0 higher=5 protected=1
-- Streaming.list     |     312 rules |   12 KB | updated   | dup=0 higher=6 protected=0
-- Proxy.list         |   23606 rules |  790 KB | updated   | dup=36 higher=2875 protected=65
-- ChinaDomain.list   |  107898 rules | 3541 KB | updated   | dup=72 higher=1374 protected=56
+- Streaming.list     |     312 rules |   12 KB | unchanged | dup=0 higher=6 protected=0
+- Proxy.list         |   23606 rules |  790 KB | unchanged | dup=36 higher=2875 protected=65
+- ChinaDomain.list   |  107943 rules | 3543 KB | updated   | dup=72 higher=1376 protected=56
 - RejectIP.list      |      13 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AIIP.list          |       2 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - TelegramIP.list    |      12 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
-- ChinaIP.list       |   10483 rules |  289 KB | updated   | dup=0 higher=0 protected=0
+- ChinaIP.list       |   10483 rules |  289 KB | unchanged | dup=0 higher=0 protected=0
 
 ## Upstream Health
-- id002/QuantumultX                  | Personal   | pushed=2026-12-29T04:30:46 | OK
-- MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2026-12-31T02:56:19 | OK
+- id002/QuantumultX                  | Personal   | pushed=2027-01-01T04:03:40 | OK
+- MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2027-01-01T03:03:19 | OK
 - privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-31T23:47:43 | OK
 - TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-30T14:03:43 | OK
 - VirgilClyne/GetSomeFries           | GPL-3.0    | pushed=2026-11-12T12:32:13 | OK
