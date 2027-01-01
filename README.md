@@ -37,6 +37,13 @@ Compiled from the exact same deduplicated and golden-tested dataset, emitted in 
 - IP CIDR (`behavior: ipcidr`): `clash/RejectIP.list`, `clash/AIIP.list`, `clash/TelegramIP.list`, `clash/ChinaIP.list`
 - ASN (`behavior: classical`): `clash/ChinaASN.list`
 
+## Shadowrocket Native Rule-Sets (`release/shadowrocket/`)
+
+Compiled from the exact same deduplicated and golden-tested dataset in standard Shadowrocket `RULE-SET` syntax (`DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `IP-CIDR`/`IP-CIDR6` with `no-resolve`):
+
+- Domain (8 bundles): `shadowrocket/DirectFix.list`, `shadowrocket/AI.list`, `shadowrocket/Reject.list`, `shadowrocket/Google.list`, `shadowrocket/Apple.list`, `shadowrocket/Streaming.list`, `shadowrocket/Proxy.list`, `shadowrocket/ChinaDomain.list`
+- IP CIDR (4 bundles, all with `no-resolve`): `shadowrocket/RejectIP.list`, `shadowrocket/AIIP.list`, `shadowrocket/TelegramIP.list`, `shadowrocket/ChinaIP.list`
+
 ## License & Attribution
 
 This compiler and aggregated distribution are licensed under **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](./LICENSE) and [UPSTREAM_LICENSES.md](./UPSTREAM_LICENSES.md) for full upstream credits and licenses.

@@ -64,6 +64,22 @@ EXPECTED_CLASH_KEYS = frozenset(
         "ChinaASN",
     }
 )
+EXPECTED_SHADOWROCKET_KEYS = frozenset(
+    {
+        "DirectFix",
+        "AI",
+        "Reject",
+        "Google",
+        "Apple",
+        "Streaming",
+        "Proxy",
+        "ChinaDomain",
+        "RejectIP",
+        "AIIP",
+        "TelegramIP",
+        "ChinaIP",
+    }
+)
 KEYWORD_RE = re.compile(r"^[a-z0-9._-]+$")
 UPDATED_RE = re.compile(r"^#\s*Updated:\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+[+-]\d{2}:\d{2}$")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
@@ -881,6 +897,81 @@ def write_clash_outputs(
     return clash_manifest
 
 
+def write_shadowrocket_outputs(
+    cfg: dict[str, Any],
+    compiled: dict[str, list[tuple[str, str]]],
+    prev_dir: Path | None,
+    out_dir: Path,
+    now_ts: str,
+    changed_files: list[str],
+) -> dict[str, Any]:
+    """Emit native Shadowrocket RULE-SET lists (DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD / IP-CIDR[6],no-resolve)."""
+    sr_dir = out_dir / "shadowrocket"
+    sr_dir.mkdir(parents=True, exist_ok=True)
+    prev_sr_dir = (prev_dir / "shadowrocket") if prev_dir else None
+    sr_manifest: dict[str, Any] = {}
+
+    def emit(key: str, fname: str, kind: str, lines: list[str]) -> None:
+        body = ("\n".join(lines) + "\n") if lines else ""
+        if CJK_RE.search(body):
+            raise RuntimeError(f"Non-ASCII CJK characters detected in shadowrocket output shadowrocket/{fname}")
+        prev_header, prev_body = (None, "")
+        if prev_sr_dir:
+            prev_header, prev_body = read_prev_header_and_body(prev_sr_dir / fname)
+        if prev_header and prev_body == body:
+            header = prev_header
+            ts_status = "unchanged"
+        else:
+            header = f"# Updated: {now_ts}"
+            ts_status = "updated"
+            changed_files.append(f"shadowrocket/{fname}")
+        full_bytes = (header + "\n" + body).encode("utf-8")
+        (sr_dir / fname).write_bytes(full_bytes)
+        sr_manifest[key] = {
+            "file": f"shadowrocket/{fname}",
+            "kind": kind,
+            "count": len(lines),
+            "bytes": len(full_bytes),
+            "sha256": hashlib.sha256(body.encode("utf-8")).hexdigest()[:16],
+            "updated_header": header,
+            "status": ts_status,
+        }
+
+    for b in cfg["domain_bundles"]:
+        name = b["name"]
+        fname = b["file"]
+        sr_lines: list[str] = []
+        for rt, val in compiled[name]:
+            if rt == "host":
+                sr_lines.append(f"DOMAIN,{val}")
+            elif rt == "host-suffix":
+                sr_lines.append(f"DOMAIN-SUFFIX,{val}")
+            elif rt == "host-keyword":
+                sr_lines.append(f"DOMAIN-KEYWORD,{val}")
+        emit(name, fname, "domain", sr_lines)
+
+    for b in cfg["ip_bundles"]:
+        name = b["name"]
+        fname = b["file"]
+        sr_lines = []
+        for rt, val in compiled[name]:
+            if rt == "ip-cidr":
+                sr_lines.append(f"IP-CIDR,{val},no-resolve")
+            elif rt == "ip6-cidr":
+                sr_lines.append(f"IP-CIDR6,{val},no-resolve")
+            # Note: ip-asn is intentionally omitted so Shadowrocket works out-of-the-box
+            # without manual GeoLite2-ASN.mmdb setup; trailing geoip,cn is in .conf as GEOIP,CN,DIRECT.
+        emit(name, fname, "ip", sr_lines)
+
+    actual_keys = set(sr_manifest.keys())
+    if actual_keys != EXPECTED_SHADOWROCKET_KEYS:
+        raise RuntimeError(
+            f"Shadowrocket 12-bundle contract mismatch: expected {sorted(EXPECTED_SHADOWROCKET_KEYS)}, got {sorted(actual_keys)}"
+        )
+
+    return sr_manifest
+
+
 def write_outputs(
     cfg: dict[str, Any],
     compiled: dict[str, list[tuple[str, str]]],
@@ -940,12 +1031,21 @@ def write_outputs(
         now_ts=now_ts,
         changed_files=changed_files,
     )
+    shadowrocket_bundles = write_shadowrocket_outputs(
+        cfg=cfg,
+        compiled=compiled,
+        prev_dir=prev_dir,
+        out_dir=out_dir,
+        now_ts=now_ts,
+        changed_files=changed_files,
+    )
 
     manifest = {
         "compiled_at": now_ts,
         "changed_files": changed_files,
         "bundles": manifest_bundles,
         "clash_bundles": clash_bundles,
+        "shadowrocket_bundles": shadowrocket_bundles,
         "upstream_health": health,
     }
     (out_dir / "manifest.json").write_bytes(
