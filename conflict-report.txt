@@ -1,15 +1,15 @@
-# Conflict & Build Audit Report (2027-01-01 22:51:52 +08:00)
-# Changed rule files: shadowrocket/DirectFix.list, shadowrocket/AI.list, shadowrocket/Reject.list, shadowrocket/Google.list, shadowrocket/Apple.list, shadowrocket/Streaming.list, shadowrocket/Proxy.list, shadowrocket/ChinaDomain.list, shadowrocket/RejectIP.list, shadowrocket/AIIP.list, shadowrocket/TelegramIP.list, shadowrocket/ChinaIP.list
+# Conflict & Build Audit Report (2027-01-02 09:12:32 +08:00)
+# Changed rule files: Reject.list, ChinaDomain.list, clash/Reject.list, clash/ChinaDomain.list, shadowrocket/Reject.list, shadowrocket/ChinaDomain.list
 
 ## Bundle Summary
 - DirectFix.list     |      29 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AI.list            |     299 rules |    9 KB | unchanged | dup=74 higher=0 protected=0
-- Reject.list        |  109635 rules | 4285 KB | unchanged | dup=14 higher=13 protected=23
+- Reject.list        |  109932 rules | 4297 KB | updated   | dup=14 higher=13 protected=24
 - Google.list        |     914 rules |   30 KB | unchanged | dup=198 higher=74 protected=14
 - Apple.list         |    1663 rules |   61 KB | unchanged | dup=0 higher=5 protected=1
 - Streaming.list     |     312 rules |   12 KB | unchanged | dup=0 higher=6 protected=0
 - Proxy.list         |   23606 rules |  790 KB | unchanged | dup=36 higher=2875 protected=65
-- ChinaDomain.list   |  107943 rules | 3543 KB | unchanged | dup=72 higher=1376 protected=56
+- ChinaDomain.list   |  107942 rules | 3543 KB | updated   | dup=72 higher=1377 protected=56
 - RejectIP.list      |      13 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - AIIP.list          |       2 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
 - TelegramIP.list    |      12 rules |    0 KB | unchanged | dup=0 higher=0 protected=0
@@ -18,7 +18,7 @@
 ## Upstream Health
 - id002/QuantumultX                  | Personal   | pushed=2027-01-01T07:05:33 | OK
 - MetaCubeX/meta-rules-dat           | GPL-3.0    | pushed=2027-01-01T03:03:19 | OK
-- privacy-protection-tools/anti-AD   | MIT        | pushed=2026-12-31T23:47:43 | OK
+- privacy-protection-tools/anti-AD   | MIT        | pushed=2027-01-01T23:55:54 | OK
 - TG-Twilight/AWAvenue-Ads-Rule      | GPL-3.0    | pushed=2026-12-30T14:03:43 | OK
 - VirgilClyne/GetSomeFries           | GPL-3.0    | pushed=2026-11-12T12:32:13 | OK
 

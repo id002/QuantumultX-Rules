@@ -1,18 +1,12 @@
 {
-  "compiled_at": "2027-01-01 22:51:52 +08:00",
+  "compiled_at": "2027-01-02 09:12:32 +08:00",
   "changed_files": [
-    "shadowrocket/DirectFix.list",
-    "shadowrocket/AI.list",
+    "Reject.list",
+    "ChinaDomain.list",
+    "clash/Reject.list",
+    "clash/ChinaDomain.list",
     "shadowrocket/Reject.list",
-    "shadowrocket/Google.list",
-    "shadowrocket/Apple.list",
-    "shadowrocket/Streaming.list",
-    "shadowrocket/Proxy.list",
-    "shadowrocket/ChinaDomain.list",
-    "shadowrocket/RejectIP.list",
-    "shadowrocket/AIIP.list",
-    "shadowrocket/TelegramIP.list",
-    "shadowrocket/ChinaIP.list"
+    "shadowrocket/ChinaDomain.list"
   ],
   "bundles": {
     "DirectFix": {
@@ -48,16 +42,16 @@
     "Reject": {
       "file": "Reject.list",
       "policy": "reject",
-      "count": 109635,
-      "bytes": 4388677,
-      "sha256": "b7b10e40dcb4d263",
-      "updated_header": "# Updated: 2027-01-01 12:03:55 +08:00",
-      "status": "unchanged",
+      "count": 109932,
+      "bytes": 4400422,
+      "sha256": "303de88e3b4c5e54",
+      "updated_header": "# Updated: 2027-01-02 09:12:32 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 109635,
+        "final_count": 109932,
         "removed_same_dup": 14,
         "removed_higher_exact": 13,
-        "removed_protected": 23
+        "removed_protected": 24
       }
     },
     "Google": {
@@ -123,15 +117,15 @@
     "ChinaDomain": {
       "file": "ChinaDomain.list",
       "policy": "direct",
-      "count": 107943,
-      "bytes": 3628336,
-      "sha256": "13e57c2a495940e0",
-      "updated_header": "# Updated: 2027-01-01 12:03:55 +08:00",
-      "status": "unchanged",
+      "count": 107942,
+      "bytes": 3628305,
+      "sha256": "19ee6cd6829598b3",
+      "updated_header": "# Updated: 2027-01-02 09:12:32 +08:00",
+      "status": "updated",
       "stats": {
-        "final_count": 107943,
+        "final_count": 107942,
         "removed_same_dup": 72,
-        "removed_higher_exact": 1376,
+        "removed_higher_exact": 1377,
         "removed_protected": 56
       }
     },
@@ -217,11 +211,11 @@
       "file": "clash/Reject.list",
       "behavior": "domain",
       "format": "text",
-      "count": 109631,
-      "bytes": 2310551,
-      "sha256": "d18af6e3060a55bf",
-      "updated_header": "# Updated: 2027-01-01 12:03:55 +08:00",
-      "status": "unchanged"
+      "count": 109928,
+      "bytes": 2316653,
+      "sha256": "c3e0f4a0b4a95d67",
+      "updated_header": "# Updated: 2027-01-02 09:12:32 +08:00",
+      "status": "updated"
     },
     "RejectKeyword": {
       "file": "clash/RejectKeyword.list",
@@ -277,11 +271,11 @@
       "file": "clash/ChinaDomain.list",
       "behavior": "domain",
       "format": "text",
-      "count": 107943,
-      "bytes": 1577919,
-      "sha256": "710ad5f9fc1ac121",
-      "updated_header": "# Updated: 2027-01-01 12:03:55 +08:00",
-      "status": "unchanged"
+      "count": 107942,
+      "bytes": 1577907,
+      "sha256": "51a0136fcffa4fe7",
+      "updated_header": "# Updated: 2027-01-02 09:12:32 +08:00",
+      "status": "updated"
     },
     "RejectIP": {
       "file": "clash/RejectIP.list",
@@ -342,7 +336,7 @@
       "bytes": 806,
       "sha256": "fa323249785f9ca7",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "AI": {
       "file": "shadowrocket/AI.list",
@@ -351,15 +345,15 @@
       "bytes": 9186,
       "sha256": "2d22932942f46dd1",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "Reject": {
       "file": "shadowrocket/Reject.list",
       "kind": "domain",
-      "count": 109635,
-      "bytes": 3621232,
-      "sha256": "30f6e617d4bd2dd4",
-      "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
+      "count": 109932,
+      "bytes": 3630898,
+      "sha256": "197182ccc64f8a94",
+      "updated_header": "# Updated: 2027-01-02 09:12:32 +08:00",
       "status": "updated"
     },
     "Google": {
@@ -369,7 +363,7 @@
       "bytes": 25139,
       "sha256": "7194a2fe51d0188c",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "Apple": {
       "file": "shadowrocket/Apple.list",
@@ -378,7 +372,7 @@
       "bytes": 53240,
       "sha256": "04d0f6e9d088cbe7",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "Streaming": {
       "file": "shadowrocket/Streaming.list",
@@ -387,7 +381,7 @@
       "bytes": 9614,
       "sha256": "7886d6d5bbb00210",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "Proxy": {
       "file": "shadowrocket/Proxy.list",
@@ -396,15 +390,15 @@
       "bytes": 668274,
       "sha256": "0a87cfd8314b8234",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "ChinaDomain": {
       "file": "shadowrocket/ChinaDomain.list",
       "kind": "domain",
-      "count": 107943,
-      "bytes": 2872735,
-      "sha256": "415ec74d7639c833",
-      "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
+      "count": 107942,
+      "bytes": 2872711,
+      "sha256": "b664e9c7a73d0051",
+      "updated_header": "# Updated: 2027-01-02 09:12:32 +08:00",
       "status": "updated"
     },
     "RejectIP": {
@@ -414,7 +408,7 @@
       "bytes": 514,
       "sha256": "f622b25fa8fab9f2",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "AIIP": {
       "file": "shadowrocket/AIIP.list",
@@ -423,7 +417,7 @@
       "bytes": 110,
       "sha256": "dcc831b9f1a74dd7",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "TelegramIP": {
       "file": "shadowrocket/TelegramIP.list",
@@ -432,7 +426,7 @@
       "bytes": 463,
       "sha256": "8488e8872cd5609e",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     },
     "ChinaIP": {
       "file": "shadowrocket/ChinaIP.list",
@@ -441,7 +435,7 @@
       "bytes": 191009,
       "sha256": "0cc60a3c01c64fcc",
       "updated_header": "# Updated: 2027-01-01 22:51:52 +08:00",
-      "status": "updated"
+      "status": "unchanged"
     }
   },
   "upstream_health": [
@@ -463,7 +457,7 @@
       "repo": "privacy-protection-tools/anti-AD",
       "license": "MIT",
       "archived": false,
-      "pushed_at": "2026-12-31T23:47:43",
+      "pushed_at": "2027-01-01T23:55:54",
       "status": "OK"
     },
     {
